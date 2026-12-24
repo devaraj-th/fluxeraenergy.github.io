@@ -1,0 +1,3 @@
+# Database design
+
+`users` roles; `sessions` hashed opaque tokens and expiration; `records` module, editorial state, verification, owner, attribution fields in JSON string, demo flag and timestamps; indexed public catalog; `saved` composite user/record key; `alerts` unique user/category; `enquiries` buyer and optional listing relation, moderation state; `newsletter` unique email; `audit` actor/action/target. Foreign keys and unique constraints protect relationships. `backend/schema.sql` and `backend/postgres_search.sql` are idempotent initial schema; later production changes should use versioned migrations with backup + rollback. `drizzle/0000_initial.sql` is schema-only hosted D1 migration. Seed data is kept outside migrations.

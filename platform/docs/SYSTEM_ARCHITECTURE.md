@@ -1,0 +1,5 @@
+# System architecture
+
+Next.js 16 / React 19 / TypeScript / Tailwind CSS 4; responsive exported routes communicate with a same-origin REST API. FastAPI modular route groups handle identity, catalog, workspace, publishing, directory, enquiries and administration. PostgreSQL is the intended persistent production store with a GIN full-text index. SQLite is the local QA fallback. Docker Compose provides app and PostgreSQL. The current private hosted preview is an explicitly separate Cloudflare Worker implementation of the same API contract with provisioned D1. Both share the fictional seed and schema. Never assume preview data is migrated to PostgreSQL.
+
+For production use HTTPS reverse proxy, process health checks, secrets management, structured centralized logs, backups, alerts and a staging database. No microservices. Add S3-compatible storage and malware scanning before allowing uploads. Real source access requires authorization and ingestion adapters. The preview does not run FastAPI or PostgreSQL.

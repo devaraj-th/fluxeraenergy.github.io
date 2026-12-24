@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+*.db
+*.db-shm
+*.db-wal
+.env
+__pycache__/
+*.tsbuildinfo
+.next-env.d.ts
+
+build.log
+next-env.d.ts
+
+prod-build.log

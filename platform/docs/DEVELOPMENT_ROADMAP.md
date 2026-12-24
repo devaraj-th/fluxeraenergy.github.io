@@ -1,0 +1,3 @@
+# Release plan
+
+MVP test release: all six modules, admin/workspace, real persistent API, initial tests. Founder acceptance now; do not wait 90 days. Before customer release: authorize source connectors, verify supplier profiles, establish editorial process, configure deployment and DNS, complete account lifecycle/security, production PostgreSQL/backup/restore, monitoring, delivery integrations, uploads, external QA. Later: premium tender alerts, verified supplier subscriptions, lead qualification, downloadable reports and analytics. Payments only after demand validation. Battery Trust remains a distinct enterprise product.

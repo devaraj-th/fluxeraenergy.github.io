@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fluxera
+      POSTGRES_USER: fluxera
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes: [db_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U fluxera -d fluxera']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://fluxera:${POSTGRES_PASSWORD}@db:5432/fluxera
+      FLUXERA_DEMO: ${FLUXERA_DEMO:-0}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    ports: ['127.0.0.1:8000:8000']
+volumes:
+  db_data:
