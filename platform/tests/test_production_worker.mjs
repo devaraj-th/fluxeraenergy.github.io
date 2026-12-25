@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';import fs from 'node:fs';import {DatabaseSync} from 'node:sqlite';import {apiHandler} from '../worker/index.mjs';
+import assert from 'node:assert/strict';import fs from 'node:fs';import {DatabaseSync} from 'node:sqlite';import {apiHandler,mcpHandler} from '../worker/index.mjs';
 const sql=new DatabaseSync(':memory:');sql.exec(fs.readFileSync(new URL('../backend/schema.sql',import.meta.url),'utf8'));sql.exec(fs.readFileSync(new URL('../drizzle/0001_site_identity.sql',import.meta.url),'utf8').replaceAll('--> statement-breakpoint',''));const db={prepare(q){return{bind(...args){return{first:async()=>sql.prepare(q).get(...args)||null,all:async()=>({results:sql.prepare(q).all(...args)}),run:async()=>sql.prepare(q).run(...args)}}}},batch:async stmts=>{for(const s of stmts)await s.run()}};
 const env={DB:db,OWNER_EMAIL:'founder@example.test',FLUXERA_DEMO:'0'};
 async function call(path,method='GET',data,identity){let headers={'Content-Type':'application/json'};if(identity){headers['oai-authenticated-user-id']=identity.id;headers['oai-authenticated-user-email']=identity.email;}const r=await apiHandler(new Request('https://fluxeraenergy.com/api'+path,{method,headers,body:data?JSON.stringify(data):undefined}),env);return [r.status,await r.json()];}
@@ -17,3 +17,25 @@ assert.equal((await call('/admin','GET',null,buyer))[0],403);
 const surveys=(await call('/admin','GET',null,owner))[1].surveys;
 assert.equal(surveys.length,2);assert(surveys.some(x=>x.consent===0&&x.email===''));assert(surveys.some(x=>x.consent===1&&x.email==='qa@example.test'));
 console.log('Anonymous survey, consent validation, private contact details and administrator access passed.');
+async function mcp(method,params,identity){
+ const headers={'Content-Type':'application/json'};if(identity){headers['oai-authenticated-user-id']=identity.id;headers['oai-authenticated-user-email']=identity.email;}
+ const response=await mcpHandler(new Request('https://fluxeraenergy.com/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}),env);
+ return (await response.json()).result;
+}
+assert.deepEqual((await mcp('server/discover',{})).supportedVersions,['2026-07-28']);
+assert.equal((await mcp('tools/list',{})).tools.length,2);
+const list={name:'list_editorial_content',arguments:{kind:'research'}};
+assert.equal((await mcp('tools/call',list)).isError,true);
+assert.equal((await mcp('tools/call',list,buyer)).isError,true);
+assert(JSON.parse((await mcp('tools/call',list,owner)).content[0].text).items.length>=2);
+const article={name:'publish_editorial_record',arguments:{kind:'research',idempotency_key:'local-test-article',title:'Editorial test',category:'Procurement',location:'India',organisation:'Fluxera',summary:'Local only editorial authorization test.',body:'This is a test article used exclusively in the local in-memory test database and will never be published.',source:'https://example.test/guidance'}};
+assert.equal((await mcp('tools/call',article,buyer)).isError,true);
+assert.equal((await mcp('tools/call',article)).isError,true);
+const editorialSaved=JSON.parse((await mcp('tools/call',article,owner)).content[0].text);assert.equal(editorialSaved.status,'published');assert.equal(editorialSaved.already_exists,false);
+assert.equal(JSON.parse((await mcp('tools/call',article,owner)).content[0].text).already_exists,true);
+assert((await call('/catalog/research'))[1].items.some(r=>r.id===editorialSaved.id));
+assert.equal((await mcp('tools/call',{...article,arguments:{...article.arguments,kind:'marketplace'}},owner)).isError,true);
+assert.equal((await mcp('tools/call',{...article,arguments:{...article.arguments,source:'http://example.test'}},owner)).isError,true);
+assert.equal((await mcp('tools/call',{...article,arguments:{...article.arguments,kind:'tenders'}},owner)).isError,true);
+assert.equal((await mcp('tools/call',{...article,arguments:{...article.arguments,kind:'tenders',metadata:{reference:'LOCAL-TEST',deadline:'2000-01-01'}}},owner)).isError,true);
+console.log('Editorial MCP: authentication, scope, source validation, persisted publication and retry deduplication passed.');
