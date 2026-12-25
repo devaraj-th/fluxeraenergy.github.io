@@ -13,3 +13,13 @@
 
 /* Official Fluxera identity: sourced from the existing repository. */
 .footer .brand-energy{color:var(--brand-secondary)}.btn.primary{background:var(--brand-primary-strong)}.btn.primary:hover,.global-search button:hover{background:var(--brand-primary)}.header .brand{color:var(--brand-navy)}.hero,.page-hero,.survey-invitation{background:var(--brand-navy)}.footer,.topline{background:var(--brand-navy-deep)}
+
+/* Commercial interest surfaces follow existing Fluxera brand tokens. */
+.commercial-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:24px 0 4px;padding:22px 26px;border:1px solid var(--line);border-left:4px solid var(--brand-primary);border-radius:14px;background:#fff}
+.commercial-cta h2{font-size:20px;line-height:1.3;margin:0 0 7px;color:var(--ink)}
+.commercial-cta p{margin:0;color:var(--muted);max-width:760px;line-height:1.55;font-size:14px}
+.commercial-cta .btn{flex:none;white-space:normal}
+.commercial-empty{display:flex;align-items:center;flex-direction:column;gap:14px;padding-bottom:24px}
+.badge.closed-tender{background:#f2f4f7;color:#526071;border:1px solid #d9dfe6}
+.badge.due-tender{background:#fff3cc;color:#78530a;border:1px solid #ead69b}
+@media(max-width:640px){.commercial-cta{flex-direction:column;align-items:stretch;padding:18px;margin-top:18px}.commercial-cta .btn{width:100%}}

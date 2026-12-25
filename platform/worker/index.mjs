@@ -100,3 +100,70 @@ async function handle(req,env){const db=env.DB,url=new URL(req.url),p=url.pathna
  fail(404,'API endpoint not found.');
 }
 export async function apiHandler(req,env){try{return await handle(req,env)}catch(e){if(!(e instanceof HttpError))console.error('Fluxera API error',e?.message);return json({detail:e instanceof HttpError?e.message:'The service encountered an error.'},e instanceof HttpError?e.status:500)}}
+
+// Owner-authorized editorial automation. Hosted MCP verifies the caller before
+// forwarding their identity. These tools never read private submissions or survey data.
+const EDITORIAL_KINDS=['tenders','news','research'];
+const editorialTools=[
+ {name:'list_editorial_content',description:'List public Fluxera research, news and tenders for duplicate checks. Requires the verified Site owner.',inputSchema:{type:'object',properties:{kind:{type:'string',enum:EDITORIAL_KINDS},limit:{type:'integer',minimum:1,maximum:200}},additionalProperties:false}},
+ {name:'publish_editorial_record',description:'Publish one source-verified original Fluxera article, news item, or active BESS tender with its analysis. Only the verified owner can publish. Reusing the same idempotency key returns the existing record rather than creating duplicates. Do not publish unverified information.',inputSchema:{type:'object',properties:{kind:{type:'string',enum:EDITORIAL_KINDS},idempotency_key:{type:'string',minLength:3,maxLength:200,description:'Stable unique key; for tenders use issuing entity and official tender reference.'},title:{type:'string',minLength:3,maxLength:180},category:{type:'string',minLength:1,maxLength:100},location:{type:'string',maxLength:100},organisation:{type:'string',maxLength:180},summary:{type:'string',minLength:10,maxLength:500},body:{type:'string',minLength:80,maxLength:15000,description:'Original plain-text analysis or article including exact source URLs and caveats.'},source:{type:'string',format:'uri',description:'Primary official HTTPS source URL.'},metadata:{type:'object',additionalProperties:{type:'string'},description:'Optional contextual fields. For tenders: reference and deadline (YYYY-MM-DD) are required.'}},required:['kind','idempotency_key','title','category','location','organisation','summary','body','source'],additionalProperties:false}}
+];
+function editorialSource(value){
+ if(typeof value!=='string'||value.length>2000)fail(422,'An official HTTPS source URL is required.');
+ let url;try{url=new URL(value)}catch{fail(422,'An official HTTPS source URL is required.')}
+ if(url.protocol!=='https:'||!url.hostname.includes('.')||url.username||url.password)fail(422,'An official HTTPS source URL is required.');
+ return url.href;
+}
+async function editorialOwner(req,env){
+ const mail=req.headers.get('oai-authenticated-user-email');
+ if(demoMode(env)||!env.OWNER_EMAIL||!mail||!req.headers.get('oai-authenticated-user-id')||mail.trim().toLowerCase()!==env.OWNER_EMAIL.trim().toLowerCase())fail(403,'Verified Site owner access required.');
+ return current(env.DB,req,env,['admin']);
+}
+async function editorialCall(req,env,name,args){
+ const owner=await editorialOwner(req,env),db=env.DB;
+ await seed(db,env);
+ if(!args||typeof args!=='object'||Array.isArray(args))fail(422,'Invalid arguments.');
+ if(name==='list_editorial_content'){
+  if(args.kind!==undefined&&!EDITORIAL_KINDS.includes(args.kind))fail(422,'Invalid editorial kind.');
+  const limit=args.limit??100;if(!Number.isInteger(limit)||limit<1||limit>200)fail(422,'Invalid limit.');
+  const rows=await many(db,"SELECT id,kind,title,category,organisation,location,summary,meta,created_at,updated_at FROM records WHERE status='published' AND demo=0 AND kind IN ('tenders','news','research') AND (? IS NULL OR kind=?) ORDER BY updated_at DESC LIMIT ?",args.kind??null,args.kind??null,limit);
+  return {items:rows.map(row=>({...row,meta:JSON.parse(row.meta)})),limit};
+ }
+ if(name!=='publish_editorial_record')fail(404,'Unknown editorial tool.');
+ const kind=str(args,'kind',1,30);if(!EDITORIAL_KINDS.includes(kind))fail(422,'Only editorial records are supported.');
+ const key=str(args,'idempotency_key',3,200).toLowerCase();
+ const source=editorialSource(args.source);
+ const meta=args.metadata??{};if(typeof meta!=='object'||Array.isArray(meta)||meta===null)fail(422,'Invalid metadata.');
+ if(kind==='tenders'){
+  const ref=str(meta,'reference',1,180),deadline=str(meta,'deadline',10,10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(deadline)||!Number.isFinite(Date.parse(deadline))||new Date(deadline).toISOString().slice(0,10)!==deadline)fail(422,'Use the official tender deadline in YYYY-MM-DD format.');
+  if(deadline<new Date().toISOString().slice(0,10))fail(422,'Do not publish a closed tender.');
+ }
+ const r=validated({...args,body:str(args,'body',80,15000),kind,meta:{...meta,source},status:'published',verified:true},true,false);
+ r.id='editorial-'+await digest(kind+':'+key);
+ let old=await one(db,'SELECT id,kind,title,status,demo FROM records WHERE id=?',r.id);
+ if(!old&&kind==='tenders'){
+  old=await one(db,"SELECT id,kind,title,status,demo FROM records WHERE kind='tenders' AND lower(organisation)=lower(?) AND lower(json_extract(meta,'$.reference'))=lower(?) LIMIT 1",r.organisation,meta.reference);
+ }
+ if(old){return {id:old.id,kind:old.kind,title:old.title,status:old.status,already_exists:true,url:'https://fluxeraenergy.com/'+old.kind+'/'};}
+ await insertStatement(db,r,owner.id,'published',false,true).run();
+ await audit(db,owner.id,'editorial-publish',r.id);
+ const saved=await one(db,"SELECT id,kind,title,status,verified FROM records WHERE id=? AND demo=0",r.id);
+ if(!saved||saved.status!=='published')fail(500,'Publication could not be confirmed.');
+ return {...saved,already_exists:false,url:'https://fluxeraenergy.com/'+kind+'/'};
+}
+export async function mcpHandler(req,env){
+ if(req.method!=='POST')return json({error:'Method not allowed'},405);
+ let rpc;try{const body=await req.text();if(body.length>40000)return json({error:'Request too large'},413);rpc=JSON.parse(body);}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}});}
+ const id=rpc?.id??null;
+ const reply=result=>json({jsonrpc:'2.0',id,result});
+ const error=(code,message)=>json({jsonrpc:'2.0',id,error:{code,message}});
+ if(rpc?.jsonrpc!=='2.0'||typeof rpc.method!=='string')return error(-32600,'Invalid request');
+ if(rpc.method==='server/discover')return reply({supportedVersions:['2026-07-28'],capabilities:{tools:{}}});
+ if(rpc.method==='tools/list')return reply({tools:editorialTools});
+ if(rpc.method!=='tools/call')return error(-32601,'Method not found');
+ try{
+  const result=await editorialCall(req,env,rpc.params?.name,rpc.params?.arguments??{});
+  return reply({content:[{type:'text',text:JSON.stringify(result)}]});
+ }catch(e){if(!(e instanceof HttpError))console.error('Editorial tool error',e?.message);return reply({isError:true,content:[{type:'text',text:e instanceof HttpError?e.message:'Editorial operation failed.'}]});}
+}
