@@ -1,6 +1,6 @@
 // All money values internally in INR; UI input cost values in INR crore (1e7).
 // Deterministic, transparent screening models; never substitute for lender/engineer/issuer review.
-export const MODEL_VERSION='2026-12-25.1';
+export const MODEL_VERSION='2026-12-26.2';
 export const CRORE=1e7;
 function v(n,min,max,label,integer=false){
  if(typeof n!=='number'||!Number.isFinite(n)||n<min||n>max||(integer&&!Number.isInteger(n)))throw new Error(label+' must be '+(integer?'a whole number ':'')+'between '+min+' and '+max+'.');
@@ -22,6 +22,11 @@ export function irr(flows){
 export function finance(x){
  const mw=v(x.mw,.001,10000,'Power'),duration=v(x.duration,.1,24,'Duration'),years=v(x.years,1,40,'Life',true);
  const cycles=v(x.cycles,0,5,'Cycles/day'),availability=v(x.availability,1,100,'Availability')/100,eff=v(x.efficiency,40,100,'Round-trip efficiency')/100;
+ // Feasibility for a repeated daily schedule. Charging energy is AC discharge energy / RTE.
+ // Omitted charge-power rating is an explicit symmetric-PCS screening assumption, not a guarantee.
+ const chargeMw=v(x.chargeMw??mw,.001,10000,'AC charging power');
+ const dischargeHours=duration*cycles,chargeHours=duration*cycles*mw/(eff*chargeMw);
+ if(dischargeHours+chargeHours>24+1e-9)throw Error('Infeasible repeating daily dispatch: '+(dischargeHours+chargeHours).toFixed(2)+' hours of charge and discharge exceed 24 hours. Reduce cycles/duration, enter the actual charging power, or use the time-series model for a multi-day schedule.');
  const degradation=v(x.degradation,0,20,'Annual usable energy loss')/100;
  const capex=v(x.capex,.000001,1e7,'CAPEX')*CRORE,om=v(x.om,0,1e6,'Annual O&M')*CRORE;
  const buy=v(x.buy,0,1000,'Charging tariff'),sell=v(x.sell,0,1000,'Discharge tariff'),fixed=v(x.fixed,0,1e6,'Fixed annual revenue')*CRORE;
@@ -39,7 +44,7 @@ export function finance(x){
   rows.push({year,retention:retention*100,energyMwh:energy/1000,charge,operations,revenue,replacement,cash,cumulative});
  }
  const flows=[-capex,...rows.map(r=>r.cash)];
- return {rows,npv:npv(rate,flows),irr:irr(flows),payback,lcos:energyPV?costPV/energyPV:null,totalEnergyMwh:rows.reduce((s,r)=>s+r.energyMwh,0),firstYearCash:rows[0].cash,unleveredCash:cumulative};
+ return {rows,chargeMw,dischargeHours,chargeHours,cycleHours:dischargeHours+chargeHours,npv:npv(rate,flows),irr:irr(flows),payback,lcos:energyPV?costPV/energyPV:null,totalEnergyMwh:rows.reduce((s,r)=>s+r.energyMwh,0),firstYearCash:rows[0].cash,unleveredCash:cumulative};
 }
 export function life(x){
  const nameplate=v(x.nameplate,.001,1e6,'Nameplate capacity'),cycles=v(x.cycles,0,5,'Cycles/day'),dod=v(x.dod,1,100,'Depth of discharge')/100;
@@ -56,7 +61,7 @@ export const SECI_TIERS=[
  {name:'Tier III · >300–600 MWh',capacity:600,technical:60,turnover:167.4,working:139.5},
  {name:'Tier IV · >600–1,000 MWh',capacity:1000,technical:100,turnover:279,working:232.5},
  {name:'Tier V · >1,000–5,000 MWh',capacity:5000,technical:500,turnover:1395,working:1162.5},
- {name:'Tier VI · >5,000–20,000 MWh',capacity:20000,technical:2000,turnover:5580,working:4650}
+ {name:'Tier VI · >5,000–10,000 MWh',capacity:10000,technical:2000,turnover:5580,working:4650}
 ];
 export const NGEL_BLOCKS=[{id:'B-1',mwh:4980,mw:1245},{id:'B-2',mwh:5000,mw:1250},{id:'B-3',mwh:4840,mw:1210}];
 const gate=(label,required,provided,status)=>({label,required,provided,status});
@@ -73,7 +78,7 @@ export function eligibility(x,now=new Date()){
  if(x.tender==='seci'){
   const t=SECI_TIERS[v(x.tier,0,5,'Tier',true)];
   const gates=[metric('Admissible completed/supplied or firm-order route experience',t.technical,x.technical,'MWh'),metric('Minimum average annual turnover',t.turnover,x.turnover,'₹ crore'),metric('Working capital / admissible line of credit',t.working,x.working,'₹ crore'),metric('Last financial year net worth',0,x.netWorth,'₹ crore',true),evidence('Eligibility route reviewed (manufacturing or completed integration)',x.routeEvidence),evidence('Company, audited financial and supporting client evidence',x.companyEvidence),evidence('Current amendment, submission and legal declarations reviewed',x.latestEvidence)];
-  return {...screening(gates,'2026-12-31T18:00:00+05:30',now),title:t.name,source:'https://www.seci.co.in/tender-details/Ymt_',reference:'SECI/C&P/OP/11/0009/26-28',edition:'25 December 2026; RfE 17 Nov and amendment / clarification 24 Dec',scope:'Single-entity preliminary screen from public threshold matrix in Fluxera report. No affiliate, consortium, exemptions, manufacturing throughput or document interpretation; the current issuer documents control.'};
+  return {...screening(gates,'2026-12-31T18:00:00+05:30',now),title:t.name,source:'https://www.seci.co.in/tender-details/Ymt_',amendment:'https://www.seci.co.in/uploads/tenders/Amendment-01_to_the_RfE.pdf',reference:'SECI/C&P/OP/11/0009/26-28',edition:'26 December 2026; RfE 17 Nov; Amendment 01 dated 24 Dec, published 25 Dec; upper limit corrected',scope:'Single-entity preliminary screen, Amendment 01 items 3, 8–10 (24 Dec 2026); Tier VI upper limit 10,000 MWh. Check applicable local-content rules and offline submission. No affiliate, consortium, exemptions, manufacturing throughput or document interpretation; the current issuer documents control.'};
  }
  if(x.tender==='ngel'){
   if(!Array.isArray(x.blocks)||!x.blocks.length||new Set(x.blocks).size!==x.blocks.length||x.blocks.some(id=>!NGEL_BLOCKS.some(b=>b.id===id)))throw Error('Select one or more complete blocks.');
