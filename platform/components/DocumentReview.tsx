@@ -2,6 +2,7 @@
 import {useState,useRef} from 'react';
 import Link from 'next/link';
 import {FileSearch,Download} from 'lucide-react';
+import {methodRows} from '../data/engineering-assurance.mjs';
 import {inspectDocument,compareDocuments,reviewConclusion,safeCsvCell,DOC_REVIEW_VERSION} from '../data/document-review.mjs';
 
 type Pages={page:number;text:string;ocr?:boolean;confidence?:number|null;unreadable?:boolean}[];
@@ -60,7 +61,7 @@ export default function DocumentReview({mode}:{mode:'prebid'|'bids'}){
  const c=reviewConclusion(rows,reviews,offers.length);
  function download(){
   if(!rfp)return;
-  const out:(string|number)[][]=[['Fluxera document review',DOC_REVIEW_VERSION],['Scope','Candidate extraction and human review only; not approval or certification.'],['RFP',rfp.name],['Topic','Document','Page','Line','Source excerpt','Numerical candidate','Unit','Review','Reviewer note']];
+  const out:(string|number)[][]=[['Fluxera document review',DOC_REVIEW_VERSION],['Scope','Candidate extraction and human review only; not approval or certification.'],['RFP',rfp.name],...methodRows(mode==='prebid'?'prebid-review':'bid-evaluation'),['Topic','Document','Page','Line','Source excerpt','Numerical candidate','Unit','Review','Reviewer note']];
   const add=(d:Result,reviewIndex?:number)=>{for(const t of d.topics){const key=t.id+':'+reviewIndex;const fields=[reviewIndex===undefined?'':reviews[key]||'unreviewed',reviewIndex===undefined?'':notes[key]||''];if(!t.snippets.length)out.push([t.label,d.name,'','','No matching passage','',t.unit,...fields]);else for(const s of t.snippets)out.push([t.label,d.name,s.page,s.line,(s.ocr?'[OCR — verify original] ':'')+s.text,t.candidate??'',t.unit,...fields]);}};
   add(rfp);offers.forEach((o,i)=>add(o,i));
   const url=URL.createObjectURL(new Blob(['\uFEFF'+out.map(r=>r.map(safeCsvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='fluxera-document-evidence.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),250);
