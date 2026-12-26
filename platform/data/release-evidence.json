@@ -1,6 +1,6 @@
 {
   "scope": "isolated automated fixtures only; not production or customer validation",
-  "generatedAt": "2026-12-26T17:02:14.098Z",
+  "generatedAt": "2026-12-26T17:49:17.817Z",
   "suiteResults": {
     "check": "pass",
     "python": "pass",
@@ -8,6 +8,7 @@
     "test_commercial_workspace.mjs": "pass",
     "test_decision_center.mjs": "pass",
     "test_document_review.mjs": "pass",
+    "test_engineering_assurance.mjs": "pass",
     "test_engineering_tools.mjs": "pass",
     "test_enterprise_quality.mjs": "pass",
     "test_gateway_reconciliation.mjs": "pass",
