@@ -1,0 +1,44 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {scriptHashes,previousArchiveChunks} from './asset-compat.mjs';
+import worker from '../dist/server/index.js';
+const env={FLUXERA_DEMO:'0',FLUXERA_MEMBERSHIPS:'1'};
+const request=(p,method='GET')=>worker.fetch(new Request('https://fluxeraenergy.com'+p,{method}),env,{waitUntil:()=>{}});
+const pages=fs.readdirSync('out',{recursive:true}).filter(x=>x.endsWith('index.html'));
+const deps=new Set();let inline=0;
+for(const file of pages){
+ const route='/'+file.replace(/index\.html$/,'');
+ const r=await request(route);assert.equal(r.status,200,route);
+ const html=await r.text();const csp=r.headers.get('content-security-policy');assert(csp,route);
+ const scripts=csp.split(';').find(x=>x.trim().startsWith('script-src '));assert(scripts&&!scripts.includes('unsafe-inline'),route);
+ const hashes=scriptHashes(html).split(' ').filter(Boolean);for(const hash of hashes){assert(scripts.includes(hash),route);inline++}
+ assert.equal(r.headers.get('X-Fluxera-Internal-Script-Hashes'),null,route);
+ assert.equal((await request(route,'HEAD')).status,200,route);
+ assert.equal(r.headers.get('x-content-type-options'),'nosniff');
+ if(/^\/(admin|workspace|orders|search)\//.test(route))assert.match(r.headers.get('x-robots-tag'),/noindex/,route);
+ for(const m of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"/g))deps.add(m[1]);
+}
+assert(pages.length>=20);
+for(const dep of deps){const r=await request(dep);assert.equal(r.status,200,dep);assert.match(r.headers.get('cache-control'),/immutable/);assert((await r.arrayBuffer()).byteLength>0,dep)}
+let compat=0;for(const archive of JSON.parse(process.env.FLUXERA_PREVIOUS_RELEASES||'[]'))for(const [url,value] of Object.entries(previousArchiveChunks(archive))){const r=await request(url);assert.equal(r.status,200,url);assert.deepEqual(Buffer.from(await r.arrayBuffer()),Buffer.from(value[1],'base64'),url);compat++}
+assert.equal((await request('/not-a-real-fluxera-page/')).status,404);
+assert.equal((await request('/private/FE-TI-2026-001.pdf')).status,404);
+assert.equal((await request('/private/FE-TI-2026-002.pdf')).status,404);
+console.log(JSON.stringify({scope:'actual bundled worker; no production requests',staticRoutes:pages.length,staticDependencyAssets:deps.size,inlineScriptHashes:inline,previousChunkChecks:compat,failures:0}));
+
+// Public experience regression checks on actual generated HTML, not mock components.
+const home=await (await request('/')).text();
+const nav=home.match(/<nav[^>]*id="primary-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+assert.equal((nav.match(/<a\s/g)||[]).length,6,'exactly six primary links');
+for(const route of ['/','/marketplace/','/intelligence/','/tools/','/recycling/','/companies/'])assert(nav.includes('href="'+route+'"'),route);
+assert(home.includes('Your gateway to the energy ecosystem.'));
+assert(home.includes('href="/business/"')&&home.includes('href="/home-energy/"'));
+assert(!home.includes('id="newsletter-email"'),'newsletter subscription not advertised on home');
+for(const route of ['/business/','/home-energy/','/intelligence/']){
+ const r=await request(route);assert.equal(r.status,200,route);
+ const html=await r.text();assert(html.includes('rel="canonical" href="https://fluxeraenergy.com'+route+'"'),route+' canonical');
+ assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,route+' H1');
+}
+for(const route of ['/tenders/','/news/','/research/','/marketplace/','/recycling/','/companies/','/about/','/privacy/','/search/','/workspace/','/solutions/','/tender-monitor/','/bess-calculator/','/tools/','/bess-financial-calculator/','/battery-life-cycle/','/tender-eligibility/','/prebid-review/','/bid-evaluation/','/battery-pack-calculator/','/recycling-value-calculator/','/orders/','/admin/','/membership/','/resources/','/decision-center/'])assert.equal((await request(route)).status,200,route);
+console.log('Discovery redesign: six primary routes, both audience journeys, no homepage email delivery claim, 26 previous routes and new canonical metadata passed.');

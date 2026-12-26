@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
-Disallow: /workspace/
 Disallow: /api/
 Sitemap: https://fluxeraenergy.com/sitemap.xml
+Sitemap: https://fluxeraenergy.com/news-sitemap.xml

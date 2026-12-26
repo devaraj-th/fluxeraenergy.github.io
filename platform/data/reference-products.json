@@ -1,0 +1,2310 @@
+[
+  {
+    "id": "FE-SKU-001",
+    "group": "Battery cells",
+    "category": "Lithium-ion batteries",
+    "brand": "DMEGC",
+    "model": "INR21700-45E",
+    "title": "DMEGC INR21700-45E 4500 mAh cell",
+    "priceMin": 269,
+    "priceMax": 269,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/dmegc-inr21700-45e-3-7v-4500mah-li-ion-battery/",
+    "priceUrl": "https://robu.in/product/dmegc-inr21700-45e-3-7v-4500mah-li-ion-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Retailer listing inclusive of GST; reconfirm current price and stock.",
+    "summary": "Rechargeable cylindrical lithium-ion cell.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.7 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "4.5 Ah (typical)"
+      },
+      {
+        "label": "Format",
+        "value": "21700"
+      },
+      {
+        "label": "Chemistry",
+        "value": "INR lithium-ion"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-002",
+    "group": "Battery cells",
+    "category": "LFP batteries",
+    "brand": "Highstar",
+    "model": "IFp50160118-100P3",
+    "title": "Highstar IFp50160118-100P3 3.2 V 100 Ah LFP cell",
+    "priceMin": 3619,
+    "priceMax": 3619,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/highstar-a-grade-32v-100ah-prismatic-lifepo4-battery-with-stud-ifp50160118-100p3/",
+    "priceUrl": "https://robu.in/product-category/orange-prismatic-1-cell-3-2v3-6v-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Price from Indian retailer category listing. Confirm the exact model, terminals, grade, batch and datasheet before ordering.",
+    "summary": "Prismatic lithium iron phosphate cell for qualified battery assembly.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP (LiFePO4)"
+      },
+      {
+        "label": "Format",
+        "value": "Prismatic"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-003",
+    "group": "Battery cells",
+    "category": "LFP batteries",
+    "brand": "EVE",
+    "model": "LF105",
+    "title": "EVE LF105 3.2 V 105 Ah LFP cell",
+    "priceMin": 4509,
+    "priceMax": 4509,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/eve-power-32v-105ah-prismatic-lifepo4-battery-lf105ah/",
+    "priceUrl": "https://robu.in/product-category/orange-prismatic-1-cell-3-2v3-6v-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Price from Indian retailer category listing. Confirm the exact model, terminals, grade, batch and datasheet before ordering.",
+    "summary": "Prismatic lithium iron phosphate cell for qualified battery assembly.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "105 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP (LiFePO4)"
+      },
+      {
+        "label": "Format",
+        "value": "Prismatic"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-004",
+    "group": "Battery cells",
+    "category": "LFP batteries",
+    "brand": "EVE",
+    "model": "LF280K",
+    "title": "EVE LF280K 3.2 V 280 Ah LFP cell",
+    "priceMin": 8529,
+    "priceMax": 8529,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/eve-power-3-2v-230ah-lifepo4-prismatic-cell/",
+    "priceUrl": "https://robu.in/product-category/orange-prismatic-1-cell-3-2v3-6v-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Price from Indian retailer category listing. Confirm the exact model, terminals, grade, batch and datasheet before ordering.",
+    "summary": "Prismatic lithium iron phosphate cell for qualified battery assembly.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "280 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP (LiFePO4)"
+      },
+      {
+        "label": "Format",
+        "value": "Prismatic"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-005",
+    "group": "Battery cells",
+    "category": "LFP batteries",
+    "brand": "Gotion",
+    "model": "230 Ah prismatic",
+    "title": "Gotion 230 Ah prismatic 3.2 V 230 Ah LFP cell",
+    "priceMin": 6439,
+    "priceMax": 6439,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/gotion-3-2v-230ah-lifepo4-prismatic-cell/",
+    "priceUrl": "https://robu.in/product-category/orange-prismatic-1-cell-3-2v3-6v-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Price from Indian retailer category listing. Confirm the exact model, terminals, grade, batch and datasheet before ordering.",
+    "summary": "Prismatic lithium iron phosphate cell for qualified battery assembly.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "230 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP (LiFePO4)"
+      },
+      {
+        "label": "Format",
+        "value": "Prismatic"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-006",
+    "group": "Battery cells",
+    "category": "LFP batteries",
+    "brand": "EVE",
+    "model": "150 Ah prismatic",
+    "title": "EVE 150 Ah prismatic 3.2 V 150 Ah LFP cell",
+    "priceMin": 4629,
+    "priceMax": 4629,
+    "priceUnit": "cell",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/eve-power-3-2v-150ah-lifepo4-prismatic-cell/",
+    "priceUrl": "https://robu.in/product-category/orange-prismatic-1-cell-3-2v3-6v-battery/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Price from Indian retailer category listing. Confirm the exact model, terminals, grade, batch and datasheet before ordering.",
+    "summary": "Prismatic lithium iron phosphate cell for qualified battery assembly.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "150 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP (LiFePO4)"
+      },
+      {
+        "label": "Format",
+        "value": "Prismatic"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-007",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "GreenNext",
+    "model": "GN-ES-48V-24AH-PRIME",
+    "title": "GreenNext 48V 24Ah NMC scooter battery",
+    "priceMin": 18012,
+    "priceMax": 18012,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "GreenNext",
+    "sourceUrl": "https://greennextbattery.com/shop/product/greennext-48v-24ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "priceUrl": "https://greennextbattery.com/shop/product/greennext-48v-24ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "48 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "24 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "NMC"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-008",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "GreenNext",
+    "model": "Prime 60V 30Ah",
+    "title": "GreenNext 60V 30Ah NMC scooter battery",
+    "priceMin": 28143,
+    "priceMax": 28143,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "GreenNext",
+    "sourceUrl": "https://greennextbattery.com/shop/product/greennext-60v-30ah-e-scooty-nmc-battery-prime-series/",
+    "priceUrl": "https://greennextbattery.com/shop/product/greennext-60v-30ah-e-scooty-nmc-battery-prime-series/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "60 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "30 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "NMC"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-009",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "GreenNext",
+    "model": "GN-ES-72V-30AH-PRIME",
+    "title": "GreenNext 72V 30Ah NMC scooter battery",
+    "priceMin": 33772,
+    "priceMax": 33772,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "GreenNext",
+    "sourceUrl": "https://greennextbattery.com/shop/product/greennext-72v-30ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "priceUrl": "https://greennextbattery.com/shop/product/greennext-72v-30ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "72 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "30 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "NMC"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-010",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "OPUS",
+    "model": "48V 24Ah LFP Non-RTO",
+    "title": "OPUS 48V 24Ah LFP scooter battery",
+    "priceMin": 14999,
+    "priceMax": 14999,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "OPUS",
+    "sourceUrl": "https://opusbattery.com/product/48v-24ah-lfp-lithium-battery-for-non-rto-e-scooter/",
+    "priceUrl": "https://opusbattery.com/product/48v-24ah-lfp-lithium-battery-for-non-rto-e-scooter/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "48 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "24 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-011",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "OPUS",
+    "model": "60V 30Ah LFP",
+    "title": "OPUS 60V 30Ah LFP scooter battery",
+    "priceMin": 26400,
+    "priceMax": 26400,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "OPUS",
+    "sourceUrl": "https://opusbattery.com/product/60v-30ah-lfp-lithium-battery-3-year-warranty/",
+    "priceUrl": "https://opusbattery.com/product/60v-30ah-lfp-lithium-battery-3-year-warranty/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "60 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "30 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-012",
+    "group": "EV battery packs",
+    "category": "EV batteries",
+    "brand": "OPUS",
+    "model": "72V 32Ah NMC Okinawa",
+    "title": "OPUS 72V 32Ah NMC scooter battery",
+    "priceMin": 40800,
+    "priceMax": 40800,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "OPUS",
+    "sourceUrl": "https://opusbattery.com/product/72v-32ah-nmc-lithium-battery-for-okinawa-3-year-warranty/",
+    "priceUrl": "https://opusbattery.com/product/72v-32ah-nmc-lithium-battery-for-okinawa-3-year-warranty/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public seller price; charger, connector, BMS current, vehicle fit and applicable vehicle approvals must be confirmed.",
+    "summary": "Electric two-wheeler battery pack; match the exact vehicle before ordering.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "72 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "32 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "NMC"
+      },
+      {
+        "label": "Application",
+        "value": "Electric two-wheeler"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-013",
+    "group": "Lithium UPS & battery packs",
+    "category": "Lithium UPS",
+    "brand": "Invertek",
+    "model": "Li+ UPS 2000/12V",
+    "title": "Invertek Li+ UPS 2000/12V",
+    "priceMin": 32990,
+    "priceMax": 32990,
+    "priceUnit": "system",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Invertek Energy",
+    "sourceUrl": "https://invertekenergy.com/product/liups1500-12v/",
+    "priceUrl": "https://invertekenergy.com/product/liups1500-12v/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer listing inclusive of GST. Product page title specifies 2000/12V; confirm model on quote.",
+    "summary": "Wall-mounted UPS with integrated lithium battery.",
+    "specs": [
+      {
+        "label": "Rated output",
+        "value": "1250 VA / 1000 W"
+      },
+      {
+        "label": "System voltage",
+        "value": "12 V"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LiFePO4"
+      },
+      {
+        "label": "Form factor",
+        "value": "Wall mount"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-014",
+    "group": "Lithium UPS & battery packs",
+    "category": "Lithium UPS",
+    "brand": "Microtek",
+    "model": "LUXE NEW 1400 + 100Ah",
+    "title": "Microtek LUXE NEW 1400 lithium UPS bundle",
+    "priceMin": 23900,
+    "priceMax": 23900,
+    "priceUnit": "bundle",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Powerera",
+    "sourceUrl": "https://powerera.in/p/microtek-luxe-inverter-1400-with-128v-100ah-lithium-battery",
+    "priceUrl": "https://powerera.in/p/microtek-luxe-inverter-1400-with-128v-100ah-lithium-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Retailer listing inclusive of GST; shipping extra. Confirm exact inverter and battery model.",
+    "summary": "Inverter and lithium battery combination for backup power.",
+    "specs": [
+      {
+        "label": "Inverter",
+        "value": "LUXE NEW 1400"
+      },
+      {
+        "label": "Battery voltage",
+        "value": "12.8 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Battery type",
+        "value": "Lithium"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-015",
+    "group": "Lithium UPS & battery packs",
+    "category": "Lithium UPS",
+    "brand": "Aviva",
+    "model": "AC1000-1290",
+    "title": "Aviva AC1000-1290 1000VA lithium UPS",
+    "priceMin": 33075,
+    "priceMax": 33075,
+    "priceUnit": "system",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Aviva Smart Solutions",
+    "sourceUrl": "https://www.avivasmartsolutions.com/products/aviva-1000va-lithium-ac-ups-power-wall-am1000va-with-12v90ah-lfp-battery",
+    "priceUrl": "https://www.avivasmartsolutions.com/products/aviva-1000va-lithium-ac-ups-power-wall-am1000va-with-12v90ah-lfp-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public listed asking price; confirm GST, delivery, warranty and availability.",
+    "summary": "Integrated lithium power-wall UPS.",
+    "specs": [
+      {
+        "label": "Rated output",
+        "value": "1000 VA"
+      },
+      {
+        "label": "Listed battery voltage",
+        "value": "12 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "90 Ah"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-016",
+    "group": "Lithium UPS & battery packs",
+    "category": "LFP batteries",
+    "brand": "Loom Solar",
+    "model": "CAML 12.8V 100Ah",
+    "title": "Loom Solar CAML 1.28 kWh lithium battery",
+    "priceMin": 34500,
+    "priceMax": 34500,
+    "priceUnit": "battery",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-10012-low-voltage-lithium-battery",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public listed asking price; confirm GST, delivery, warranty and availability.",
+    "summary": "Low-voltage backup battery.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "12.8 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Nominal energy",
+        "value": "1.28 kWh"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LiFePO4"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-017",
+    "group": "Lithium UPS & battery packs",
+    "category": "LFP batteries",
+    "brand": "Loom Solar",
+    "model": "CAML 25.6V 100Ah wall mount",
+    "title": "Loom Solar CAML 2.56 kWh wall-mount battery",
+    "priceMin": 64375,
+    "priceMax": 64375,
+    "priceUnit": "battery",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-10025-wall-mount-lv-lithium-battery",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public listed asking price; confirm GST, delivery, warranty and availability.",
+    "summary": "Wall-mounted backup and solar storage battery.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "25.6 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Nominal energy",
+        "value": "2.56 kWh"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LiFePO4"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-018",
+    "group": "Lithium UPS & battery packs",
+    "category": "Lithium-ion batteries",
+    "brand": "OPUS",
+    "model": "48V 26Ah E-Bike Solar UPS",
+    "title": "OPUS 48V 26Ah lithium battery",
+    "priceMin": 15000,
+    "priceMax": 15000,
+    "priceUnit": "pack",
+    "priceBasis": "Listed asking price",
+    "sourceName": "OPUS Battery",
+    "sourceUrl": "https://opusbattery.com/shop/",
+    "priceUrl": "https://opusbattery.com/shop/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Listed price in OPUS catalogue; confirm chemistry, charger and exact design.",
+    "summary": "Multi-application lithium battery; compatibility to be assessed.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "48 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "26 Ah"
+      },
+      {
+        "label": "Battery type",
+        "value": "Lithium"
+      },
+      {
+        "label": "Application",
+        "value": "E-bike, solar, UPS"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-019",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML-10051 Rack-Mount",
+    "title": "Loom Solar CAML 5.12 kWh rack battery",
+    "priceMin": 108000,
+    "priceMax": 108000,
+    "priceUnit": "battery",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-51-2-v-100-ah-5-12-kwh-rack-mount-terminal-block-lithium-battery",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer store listed asking price; confirm current price, availability, configuration, GST, transport and installation.",
+    "summary": "Rack battery for compatible stationary storage installations.",
+    "specs": [
+      {
+        "label": "Nominal voltage",
+        "value": "51.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Nominal energy",
+        "value": "5.12 kWh"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LiFePO4"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-020",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML 16.1 kWh floor mounted",
+    "title": "Loom Solar CAML 16.1 kWh floor battery",
+    "priceMin": 400000,
+    "priceMax": 400000,
+    "priceUnit": "battery",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/16-kwh-lithium-battery-51v-314ah",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer store listed asking price; confirm current price, availability, configuration, GST, transport and installation.",
+    "summary": "Floor-mounted stationary lithium battery.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "51.2 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "314 Ah"
+      },
+      {
+        "label": "Listed energy",
+        "value": "16.1 kWh"
+      },
+      {
+        "label": "Form factor",
+        "value": "Floor mount"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-021",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML 204.8V 50Ah stackable",
+    "title": "Loom Solar CAML 10 kWh high-voltage stack",
+    "priceMin": 275000,
+    "priceMax": 275000,
+    "priceUnit": "system",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-50-ah-51-2-v-high-voltage-lithium-battery",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer store listed asking price; confirm current price, availability, configuration, GST, transport and installation.",
+    "summary": "Stackable high-voltage battery configuration.",
+    "specs": [
+      {
+        "label": "Listed voltage",
+        "value": "204.8 V"
+      },
+      {
+        "label": "Rated capacity",
+        "value": "50 Ah"
+      },
+      {
+        "label": "Listed energy",
+        "value": "10 kWh"
+      },
+      {
+        "label": "Form factor",
+        "value": "Stackable"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-022",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML 50kWh HV rack",
+    "title": "Loom Solar CAML 50 kWh HV rack ESS",
+    "priceMin": 1550000,
+    "priceMax": 1550000,
+    "priceUnit": "system",
+    "priceBasis": "Equipment budget indication",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-50kwh-high-voltage-rack-mounted-energy-storage-system",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public manufacturer-store equipment asking price. Confirm PCS, EMS, installation, commissioning, GST and warranty scope.",
+    "summary": "High-voltage rack battery energy storage configuration.",
+    "specs": [
+      {
+        "label": "Listed energy",
+        "value": "50 kWh"
+      },
+      {
+        "label": "Configuration",
+        "value": "10 × 5 kWh"
+      },
+      {
+        "label": "Architecture",
+        "value": "High voltage"
+      },
+      {
+        "label": "Form factor",
+        "value": "Rack mount"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-023",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML 125kW/261kWh",
+    "title": "Loom Solar CAML 125 kW / 261 kWh BESS",
+    "priceMin": 6000000,
+    "priceMax": 6000000,
+    "priceUnit": "system",
+    "priceBasis": "Equipment budget indication",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-125kw_261kwh-2h-liquid-cooled-battery-energy-storage-system",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public manufacturer-store system asking price; not a turnkey EPC quote. Confirm power/energy, PCS, EMS, fire safety, installation, taxes and grid scope.",
+    "summary": "All-in-one commercial and industrial BESS configuration.",
+    "specs": [
+      {
+        "label": "Listed power",
+        "value": "125 kW"
+      },
+      {
+        "label": "Listed energy",
+        "value": "261 kWh"
+      },
+      {
+        "label": "Cooling",
+        "value": "Liquid cooled"
+      },
+      {
+        "label": "Application",
+        "value": "C&I storage"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-024",
+    "group": "BESS & stationary storage",
+    "category": "BESS",
+    "brand": "Loom Solar",
+    "model": "CAML 5 MWh containerized",
+    "title": "Loom Solar CAML 5 MWh containerized BESS",
+    "priceMin": 75000000,
+    "priceMax": 75000000,
+    "priceUnit": "system",
+    "priceBasis": "Equipment budget indication",
+    "sourceName": "Loom Solar",
+    "sourceUrl": "https://shop.loomsolar.com/collections/storage-battery/products/caml-5-mwh-liquid-cooled-containerized-battery-energy-storage-system-bess",
+    "priceUrl": "https://shop.loomsolar.com/collections/storage-battery",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Public manufacturer-store system asking price; not installed project CAPEX. Confirm usable capacity, PCS, EMS, transformers, civil works, grid integration, GST and warranties.",
+    "summary": "Containerized battery energy storage equipment.",
+    "specs": [
+      {
+        "label": "Listed energy",
+        "value": "5 MWh"
+      },
+      {
+        "label": "Cooling",
+        "value": "Liquid cooled"
+      },
+      {
+        "label": "Form factor",
+        "value": "Containerized"
+      },
+      {
+        "label": "Application",
+        "value": "Large-scale BESS"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-025",
+    "group": "BMS, EMS & power components",
+    "category": "BMS",
+    "brand": "DALY",
+    "model": "16S 51.2V 30A LFP",
+    "title": "DALY 16S 51.2V 30A LFP BMS",
+    "priceMin": 1839,
+    "priceMax": 1839,
+    "priceUnit": "unit",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/daly-lifepo4-16s-48v-30a-battery-management-system/",
+    "priceUrl": "https://robu.in/product/daly-lifepo4-16s-48v-30a-battery-management-system/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Indian retailer published GST-inclusive price; source listed out of stock when indexed. Alternate sourcing or replenishment required.",
+    "summary": "Battery protection and management board for compatible LFP packs.",
+    "specs": [
+      {
+        "label": "Cell configuration",
+        "value": "16S"
+      },
+      {
+        "label": "Nominal system voltage",
+        "value": "51.2 V"
+      },
+      {
+        "label": "Rated discharge",
+        "value": "30 A"
+      },
+      {
+        "label": "Chemistry",
+        "value": "LFP"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-026",
+    "group": "BMS, EMS & power components",
+    "category": "BMS",
+    "brand": "JBD",
+    "model": "UP16S019",
+    "title": "JBD UP16S019 8–16S 100A smart BMS",
+    "priceMin": 10119,
+    "priceMax": 10119,
+    "priceUnit": "unit",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product/jiabaida-jbd-up16s019-k-8-16s-100a-bms/",
+    "priceUrl": "https://robu.in/product/jiabaida-jbd-up16s019-k-8-16s-100a-bms/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Indian retailer published GST-inclusive price; source listed out of stock when indexed. Confirm model-specific chemistry and availability.",
+    "summary": "Smart BMS for compatible energy-storage batteries.",
+    "specs": [
+      {
+        "label": "Cell configuration",
+        "value": "8–16S"
+      },
+      {
+        "label": "Rated continuous current",
+        "value": "100 A"
+      },
+      {
+        "label": "Battery type",
+        "value": "LFP per description"
+      },
+      {
+        "label": "Application",
+        "value": "ESS"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-027",
+    "group": "BMS, EMS & power components",
+    "category": "Chargers",
+    "brand": "Pro-Range",
+    "model": "EV-400-54.6-5-NMC",
+    "title": "Pro-Range 54.6 V 5 A lithium charger",
+    "priceMin": 3769,
+    "priceMax": 3769,
+    "priceUnit": "unit",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Robu.in",
+    "sourceUrl": "https://robu.in/product-category/pro-range-battery-chargers/",
+    "priceUrl": "https://robu.in/product-category/pro-range-battery-chargers/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Retailer category asking price. Verify battery chemistry, charging profile and connector.",
+    "summary": "Charger for compatible 13S lithium-ion packs.",
+    "specs": [
+      {
+        "label": "Output voltage",
+        "value": "54.6 V"
+      },
+      {
+        "label": "Output current",
+        "value": "5 A"
+      },
+      {
+        "label": "Configuration",
+        "value": "13S lithium-ion"
+      },
+      {
+        "label": "Connector",
+        "value": "DC 5.5 × 2.5 mm male"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-028",
+    "group": "BMS, EMS & power components",
+    "category": "Inverters / PCS",
+    "brand": "Deye",
+    "model": "SUN-5K-SG04LP1-EU",
+    "title": "Deye SUN-5K-SG04LP1-EU 5 kW hybrid inverter",
+    "priceMin": 97728,
+    "priceMax": 97728,
+    "priceUnit": "unit",
+    "priceBasis": "Listed asking price",
+    "sourceName": "Voltaic Solar",
+    "sourceUrl": "https://voltaic.solar/deye-5kw-single-phase-hybrid-inverter-sun-5k-sg04lp1.html",
+    "priceUrl": "https://voltaic.solar/deye-5kw-single-phase-hybrid-inverter-sun-5k-sg04lp1.html",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Bengaluru retailer listing. Confirm current supply, installation scope, GST and compatible BMS/inverter settings.",
+    "summary": "Hybrid solar inverter with low-voltage battery input.",
+    "specs": [
+      {
+        "label": "Rated AC output",
+        "value": "5 kW"
+      },
+      {
+        "label": "Battery system",
+        "value": "48 V"
+      },
+      {
+        "label": "Phase",
+        "value": "Single phase"
+      },
+      {
+        "label": "MPPTs",
+        "value": "2"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-029",
+    "group": "BMS, EMS & power components",
+    "category": "EMS & monitoring",
+    "brand": "Schneider Electric",
+    "model": "METSEEM6433HCL10RS",
+    "title": "Schneider EM6433H Class 1.0 RS485 energy meter",
+    "priceMin": 4892.67,
+    "priceMax": 4892.67,
+    "priceUnit": "unit",
+    "priceBasis": "Listed starting price",
+    "sourceName": "Schneider Electric India",
+    "sourceUrl": "https://eshop.se.com/in/em6433h-conzerv-em6433h-a-power-energy-meter-class-accuracy-1-0-01-rs485-port.html",
+    "priceUrl": "https://eshop.se.com/in/shop-by-category/digitak-meters.html",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer category starting price inclusive of taxes; sign-in may be required for actual quote. Not a complete EMS.",
+    "summary": "Energy-monitoring hardware for compatible EMS integration.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "EM6433H"
+      },
+      {
+        "label": "Accuracy class",
+        "value": "1.0"
+      },
+      {
+        "label": "Interface",
+        "value": "RS485"
+      },
+      {
+        "label": "Type",
+        "value": "Energy meter"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-030",
+    "group": "BMS, EMS & power components",
+    "category": "EMS & monitoring",
+    "brand": "Schneider Electric",
+    "model": "METSEEM6433HCL05RS",
+    "title": "Schneider EM6433H Class 0.5S RS485 energy meter",
+    "priceMin": 5194.56,
+    "priceMax": 5194.56,
+    "priceUnit": "unit",
+    "priceBasis": "Listed starting price",
+    "sourceName": "Schneider Electric India",
+    "sourceUrl": "https://eshop.se.com/in/em6433h-conzerv-em6433h-a-power-energy-meter-class-accuracy-0-5-01-rs485-port.html",
+    "priceUrl": "https://eshop.se.com/in/shop-by-category/digitak-meters.html",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "Manufacturer category starting price inclusive of taxes; sign-in may be required for actual quote. Not a complete EMS.",
+    "summary": "Energy-monitoring hardware for compatible EMS integration.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "EM6433H"
+      },
+      {
+        "label": "Accuracy class",
+        "value": "0.5S"
+      },
+      {
+        "label": "Interface",
+        "value": "RS485"
+      },
+      {
+        "label": "Type",
+        "value": "Energy meter"
+      }
+    ],
+    "active": true
+  },
+  {
+    "id": "FE-SKU-031",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion batteries",
+    "brand": "Green Sodium Werks",
+    "model": "SAFBAT 48V 480Ah",
+    "title": "Green Sodium Werks SAFBAT 48 V 480 Ah sodium-ion storage battery",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Green Sodium Werks official product information",
+    "sourceUrl": "https://www.greensodiumwerks.com/",
+    "priceUrl": "https://www.greensodiumwerks.com/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Manufacturer states both 48 V/480 Ah and 22.2 kWh; request rated voltage/usable energy datasheet to reconcile before sizing.",
+    "summary": "Manufacturer-listed configurable stationary sodium-ion storage system.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Model designation",
+        "value": "48 V 480 Ah"
+      },
+      {
+        "label": "Published energy",
+        "value": "22.2 kWh (manufacturer-listed)"
+      },
+      {
+        "label": "Controls",
+        "value": "Customized BMS, IoT and display"
+      },
+      {
+        "label": "Application",
+        "value": "Stationary storage"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model",
+    "imageUrl": "https://www.greensodiumwerks.com/files/Batt.jpg",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-032",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion cells",
+    "brand": "Jadex Energy",
+    "model": "Sodium prismatic 20Ah",
+    "title": "Jadex Energy 3.2 V 20 Ah sodium-ion prismatic cell",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "cell",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Jadex Energy official product information",
+    "sourceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm actual cell maker, grade, datasheet, lot, tested capacity and charge/discharge limits.",
+    "summary": "Published sodium-ion prismatic cell capacity variant for qualified battery assembly and storage applications.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Nominal capacity",
+        "value": "20 Ah"
+      },
+      {
+        "label": "Cell format",
+        "value": "Prismatic"
+      },
+      {
+        "label": "Calculated nominal energy",
+        "value": "64 Wh (V × Ah; usable energy not specified)"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer capacity variant",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-033",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion cells",
+    "brand": "Jadex Energy",
+    "model": "Sodium prismatic 40Ah",
+    "title": "Jadex Energy 3.2 V 40 Ah sodium-ion prismatic cell",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "cell",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Jadex Energy official product information",
+    "sourceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm actual cell maker, grade, datasheet, lot, tested capacity and charge/discharge limits.",
+    "summary": "Published sodium-ion prismatic cell capacity variant for qualified battery assembly and storage applications.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Nominal capacity",
+        "value": "40 Ah"
+      },
+      {
+        "label": "Cell format",
+        "value": "Prismatic"
+      },
+      {
+        "label": "Calculated nominal energy",
+        "value": "128 Wh (V × Ah; usable energy not specified)"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer capacity variant",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-034",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion cells",
+    "brand": "Jadex Energy",
+    "model": "Sodium prismatic 60Ah",
+    "title": "Jadex Energy 3.2 V 60 Ah sodium-ion prismatic cell",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "cell",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Jadex Energy official product information",
+    "sourceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm actual cell maker, grade, datasheet, lot, tested capacity and charge/discharge limits.",
+    "summary": "Published sodium-ion prismatic cell capacity variant for qualified battery assembly and storage applications.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Nominal capacity",
+        "value": "60 Ah"
+      },
+      {
+        "label": "Cell format",
+        "value": "Prismatic"
+      },
+      {
+        "label": "Calculated nominal energy",
+        "value": "192 Wh (V × Ah; usable energy not specified)"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer capacity variant",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-035",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion cells",
+    "brand": "Jadex Energy",
+    "model": "Sodium prismatic 100Ah",
+    "title": "Jadex Energy 3.2 V 100 Ah sodium-ion prismatic cell",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "cell",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Jadex Energy official product information",
+    "sourceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceUrl": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm actual cell maker, grade, datasheet, lot, tested capacity and charge/discharge limits.",
+    "summary": "Published sodium-ion prismatic cell capacity variant for qualified battery assembly and storage applications.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Nominal voltage",
+        "value": "3.2 V"
+      },
+      {
+        "label": "Nominal capacity",
+        "value": "100 Ah"
+      },
+      {
+        "label": "Cell format",
+        "value": "Prismatic"
+      },
+      {
+        "label": "Calculated nominal energy",
+        "value": "320 Wh (V × Ah; usable energy not specified)"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer capacity variant",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-036",
+    "group": "Sodium-ion batteries",
+    "category": "Sodium-ion starter batteries",
+    "brand": "Jadex Energy",
+    "model": "NA+ 60AH",
+    "title": "Jadex Energy NA+ 12 V 60 Ah sodium-ion passenger vehicle starter battery",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Jadex Energy official product information",
+    "sourceUrl": "https://www.jadexenergy.com/products-passenger.php",
+    "priceUrl": "https://www.jadexenergy.com/products-passenger.php",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm vehicle fit, electrical charging profile, cranking and warranty with supplier.",
+    "summary": "Manufacturer-listed passenger-vehicle starting battery; not a stationary deep-cycle product.",
+    "specs": [
+      {
+        "label": "Chemistry",
+        "value": "Sodium-ion"
+      },
+      {
+        "label": "Nominal voltage",
+        "value": "12 V"
+      },
+      {
+        "label": "Nominal capacity",
+        "value": "60 Ah"
+      },
+      {
+        "label": "Published cold cranking amps",
+        "value": "800 A"
+      },
+      {
+        "label": "Dimensions",
+        "value": "278 × 175 × 190 mm"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer capacity variant",
+    "imageUrl": "https://www.jadexenergy.com/assets/hero_1.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-037",
+    "group": "Industrial PCS",
+    "category": "Inverters / PCS",
+    "brand": "Delta Electronics",
+    "model": "PCS100HV",
+    "title": "Delta PCS100HV 100 kW bidirectional energy storage PCS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS100HV",
+    "priceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS100HV",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm voltage variant, site grid requirements, battery interface and actual operating efficiency.",
+    "summary": "Manufacturer-listed bidirectional energy storage inverter for commercial integration.",
+    "specs": [
+      {
+        "label": "Rated power",
+        "value": "100 kW"
+      },
+      {
+        "label": "AC voltage",
+        "value": "400 / 480 Vac family options; confirm exact variant"
+      },
+      {
+        "label": "Published efficiency",
+        "value": "98% peak"
+      },
+      {
+        "label": "Configuration",
+        "value": "Grid-tied and power-backup modes"
+      },
+      {
+        "label": "Response",
+        "value": "<20 ms published"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-038",
+    "group": "Industrial PCS",
+    "category": "Inverters / PCS",
+    "brand": "Delta Electronics",
+    "model": "PCS125HV",
+    "title": "Delta PCS125HV 125 kW bidirectional energy storage PCS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS100HV",
+    "priceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS100HV",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm voltage variant, site grid requirements, battery interface and actual operating efficiency.",
+    "summary": "Manufacturer-listed bidirectional energy storage inverter for commercial integration.",
+    "specs": [
+      {
+        "label": "Rated power",
+        "value": "125 kW"
+      },
+      {
+        "label": "AC voltage",
+        "value": "400 / 480 Vac family options; confirm exact variant"
+      },
+      {
+        "label": "Published efficiency",
+        "value": ">98% peak"
+      },
+      {
+        "label": "Configuration",
+        "value": "Grid-tied and power-backup modes"
+      },
+      {
+        "label": "Response",
+        "value": "<20 ms published"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-039",
+    "group": "Industrial PCS",
+    "category": "Inverters / PCS",
+    "brand": "Delta Electronics",
+    "model": "PCS1500",
+    "title": "Delta PCS1500 1,000–1,725 kVA bidirectional PCS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS1500",
+    "priceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS1500",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. kVA is apparent power; confirm kW, power factor, DC window, voltage configuration and grid-code requirements.",
+    "summary": "Grid-interactive power conversion product family for project-specific BESS procurement.",
+    "specs": [
+      {
+        "label": "Apparent power range",
+        "value": "1,000–1,725 kVA"
+      },
+      {
+        "label": "AC voltage",
+        "value": "400–690 Vac"
+      },
+      {
+        "label": "Published efficiency",
+        "value": "98.4% peak"
+      },
+      {
+        "label": "Architecture",
+        "value": "Modular bidirectional PCS"
+      },
+      {
+        "label": "DC voltage",
+        "value": "Up to 1,500 V"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-040",
+    "group": "Industrial PCS",
+    "category": "Inverters / PCS",
+    "brand": "Delta Electronics",
+    "model": "PCS2000",
+    "title": "Delta PCS2000 2,100–2,800 kVA bidirectional PCS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://www.deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS2000",
+    "priceUrl": "https://www.deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS2000",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. kVA is apparent power; confirm kW, power factor, DC window, voltage configuration and grid-code requirements.",
+    "summary": "Grid-interactive power conversion product family for project-specific BESS procurement.",
+    "specs": [
+      {
+        "label": "Apparent power range",
+        "value": "2,100–2,800 kVA"
+      },
+      {
+        "label": "AC voltage",
+        "value": "480 Vac"
+      },
+      {
+        "label": "Published efficiency",
+        "value": "97.7% peak"
+      },
+      {
+        "label": "Architecture",
+        "value": "Modular bidirectional PCS"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-041",
+    "group": "Industrial PCS",
+    "category": "Inverters / PCS",
+    "brand": "Delta Electronics",
+    "model": "PCS3000",
+    "title": "Delta PCS3000 3,110–4,150 kVA bidirectional PCS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS3000",
+    "priceUrl": "https://deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/PCS3000",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. kVA is apparent power; confirm kW, power factor, DC window, voltage configuration and grid-code requirements.",
+    "summary": "Grid-interactive power conversion product family for project-specific BESS procurement.",
+    "specs": [
+      {
+        "label": "Apparent power range",
+        "value": "3,110–4,150 kVA"
+      },
+      {
+        "label": "AC voltage",
+        "value": "600 Vac"
+      },
+      {
+        "label": "Published efficiency",
+        "value": "98.4% peak"
+      },
+      {
+        "label": "Architecture",
+        "value": "Modular bidirectional PCS"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-042",
+    "group": "Industrial BMS",
+    "category": "BMS",
+    "brand": "Nuvation Energy",
+    "model": "G5 High-Voltage BMS",
+    "title": "Nuvation Energy G5 High-Voltage BMS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Nuvation Energy official product information",
+    "sourceUrl": "https://nuvationenergy.com/battery-management-systems/g5-high-voltage-bms/",
+    "priceUrl": "https://nuvationenergy.com/battery-management-systems/g5-high-voltage-bms/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; Indian supply and integration support not confirmed. Confirm chemistry, certified configuration and exact module allocation.",
+    "summary": "Distributed BMS platform for stationary battery stack measurement and control.",
+    "specs": [
+      {
+        "label": "System voltage",
+        "value": "Up to 1,500 V DC"
+      },
+      {
+        "label": "Interface architecture",
+        "value": "CI-24 modular interface"
+      },
+      {
+        "label": "Published capability",
+        "value": "Continuous balancing; lithium-ion focused"
+      },
+      {
+        "label": "Functions",
+        "value": "Cell monitoring, balancing and stack control"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2026/10/G5-HV-BMS-Horizontal_1500x511-300x102.webp",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-043",
+    "group": "Industrial BMS",
+    "category": "BMS",
+    "brand": "Nuvation Energy",
+    "model": "G5 Plus High-Voltage BMS",
+    "title": "Nuvation Energy G5 Plus High-Voltage BMS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Nuvation Energy official product information",
+    "sourceUrl": "https://nuvationenergy.com/battery-management-systems/g5-plus-high-voltage-bms/",
+    "priceUrl": "https://nuvationenergy.com/battery-management-systems/g5-plus-high-voltage-bms/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; Indian supply and integration support not confirmed. Confirm chemistry, certified configuration and exact module allocation.",
+    "summary": "Distributed BMS platform for stationary battery stack measurement and control.",
+    "specs": [
+      {
+        "label": "System voltage",
+        "value": "Up to 1,500 V DC"
+      },
+      {
+        "label": "Interface architecture",
+        "value": "CI-64 interface; up to 64 voltage/busbar measurements"
+      },
+      {
+        "label": "Published capability",
+        "value": "Up to 64 thermistor inputs; utility ESS"
+      },
+      {
+        "label": "Functions",
+        "value": "Cell monitoring, balancing and stack control"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2026/10/NUVG5_G5Plus-300x84.webp",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-044",
+    "group": "Industrial BMS",
+    "category": "BMS",
+    "brand": "Nuvation Energy",
+    "model": "G4 High-Voltage BMS",
+    "title": "Nuvation Energy G4 High-Voltage BMS",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Nuvation Energy official product information",
+    "sourceUrl": "https://nuvationenergy.com/battery-management-systems/g4-high-voltage-bms/",
+    "priceUrl": "https://nuvationenergy.com/battery-management-systems/g4-high-voltage-bms/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; Indian supply and integration support not confirmed. Confirm chemistry, certified configuration and exact module allocation.",
+    "summary": "Distributed BMS platform for stationary battery stack measurement and control.",
+    "specs": [
+      {
+        "label": "System voltage",
+        "value": "Up to 1,250 V DC"
+      },
+      {
+        "label": "Interface architecture",
+        "value": "CI-12 or CI-16 modules"
+      },
+      {
+        "label": "Published capability",
+        "value": "Multi-chemistry; 0–5 V cell input"
+      },
+      {
+        "label": "Functions",
+        "value": "Cell monitoring, balancing and stack control"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2023/05/G4-HV-BMS-Solution-800x432-1-300x162.webp",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-045",
+    "group": "EMS & site control",
+    "category": "EMS & monitoring",
+    "brand": "Delta Electronics",
+    "model": "Energy Management Solutions (EMS)",
+    "title": "Delta Energy Management Solutions industrial EMS panel",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://www.deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/energy-management-solutions",
+    "priceUrl": "https://www.deltaelectronicsindia.com/en-IN/products/Energy-Storage-Systems/energy-management-solutions",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. ",
+    "summary": "Industrial energy management interface and control solution for storage dispatch.",
+    "specs": [
+      {
+        "label": "Display",
+        "value": "10-inch industrial panel PC"
+      },
+      {
+        "label": "Functions",
+        "value": "PV smoothing, peak shaving, energy shifting, frequency regulation"
+      },
+      {
+        "label": "Data",
+        "value": "Real-time and historical logging"
+      },
+      {
+        "label": "Operating temperature",
+        "value": "−10 to 50°C"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer solution family"
+  },
+  {
+    "id": "FE-SKU-046",
+    "group": "EMS & site control",
+    "category": "EMS & monitoring",
+    "brand": "Delta Electronics",
+    "model": "SGDC-D45-SC02",
+    "title": "Delta SGDC-D45-SC02 energy management gateway and site controller",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://deltaelectronicsindia.com/en-IN/products/Delta-Grid-Energy-Management/SGDC-D45-SC02",
+    "priceUrl": "https://deltaelectronicsindia.com/en-IN/products/Delta-Grid-Energy-Management/SGDC-D45-SC02",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. ",
+    "summary": "Site controller for collecting device data and interfacing with an energy management platform.",
+    "specs": [
+      {
+        "label": "Processor",
+        "value": "ARM Cortex A8 1 GHz"
+      },
+      {
+        "label": "Interfaces",
+        "value": "2 Ethernet, 2 RS485, 2 CAN, 6 DI / 4 DO"
+      },
+      {
+        "label": "WAN",
+        "value": "LTE"
+      },
+      {
+        "label": "Operating temperature",
+        "value": "−40 to 70°C"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-047",
+    "group": "EMS & site control",
+    "category": "EMS & monitoring",
+    "brand": "Delta Electronics",
+    "model": "DeltaGrid EM",
+    "title": "DeltaGrid EM energy management platform",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "project license",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Delta Electronics official product information",
+    "sourceUrl": "https://www.deltaelectronicsindia.com/en-IN/Solutions/Energy-Management/ALL/",
+    "priceUrl": "https://www.deltaelectronicsindia.com/en-IN/Solutions/Energy-Management/ALL/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. ",
+    "summary": "Manufacturer software platform for energy infrastructure and storage coordination.",
+    "specs": [
+      {
+        "label": "Product type",
+        "value": "Energy management software"
+      },
+      {
+        "label": "Applications",
+        "value": "ESS, ancillary service, solar generation"
+      },
+      {
+        "label": "Architecture",
+        "value": "Central energy monitoring and control"
+      },
+      {
+        "label": "Commercial scope",
+        "value": "Software license and integration to be quoted"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer software platform"
+  },
+  {
+    "id": "FE-SKU-048",
+    "group": "BESS cooling",
+    "category": "Thermal management",
+    "brand": "Setrab",
+    "model": "PolarS050V",
+    "title": "Setrab PolarS050V 5 kW BESS liquid cooling chiller",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Setrab official product information",
+    "sourceUrl": "https://www.setrab.com/products-overview/polars050v-5kw/",
+    "priceUrl": "https://www.setrab.com/products-overview/polars050v-5kw/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; confirm Indian distribution, heat load, coolant, operating point and integration with qualified thermal designer.",
+    "summary": "Purpose-built liquid chiller product for battery energy storage thermal management.",
+    "specs": [
+      {
+        "label": "Nominal cooling capacity",
+        "value": "5 kW"
+      },
+      {
+        "label": "Cooling range",
+        "value": "2–5 kW"
+      },
+      {
+        "label": "Supply",
+        "value": "220–230 VAC ±20%"
+      },
+      {
+        "label": "Application",
+        "value": "Battery energy storage liquid cooling"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-049",
+    "group": "BESS cooling",
+    "category": "Thermal management",
+    "brand": "Setrab",
+    "model": "PolarS100V",
+    "title": "Setrab PolarS100V 10 kW BESS liquid cooling chiller",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Setrab official product information",
+    "sourceUrl": "https://www.setrab.com/products-overview/polars100v-10kw/",
+    "priceUrl": "https://www.setrab.com/products-overview/polars100v-10kw/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; confirm Indian distribution, heat load, coolant, operating point and integration with qualified thermal designer.",
+    "summary": "Purpose-built liquid chiller product for battery energy storage thermal management.",
+    "specs": [
+      {
+        "label": "Nominal cooling capacity",
+        "value": "10 kW"
+      },
+      {
+        "label": "Cooling range",
+        "value": "Manufacturer 10 kW nominal; confirm operating curve"
+      },
+      {
+        "label": "Supply",
+        "value": "Confirm exact supply variant from datasheet"
+      },
+      {
+        "label": "Application",
+        "value": "Battery energy storage liquid cooling"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-050",
+    "group": "BESS cooling",
+    "category": "Thermal management",
+    "brand": "Setrab",
+    "model": "PolarS250V",
+    "title": "Setrab PolarS250V 25 kW BESS liquid cooling chiller",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Setrab official product information",
+    "sourceUrl": "https://www.setrab.com/products-overview/polars250v-25kw/",
+    "priceUrl": "https://www.setrab.com/products-overview/polars250v-25kw/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International OEM; confirm Indian distribution, heat load, coolant, operating point and integration with qualified thermal designer.",
+    "summary": "Purpose-built liquid chiller product for battery energy storage thermal management.",
+    "specs": [
+      {
+        "label": "Nominal cooling capacity",
+        "value": "25 kW"
+      },
+      {
+        "label": "Cooling range",
+        "value": "10–25 kW"
+      },
+      {
+        "label": "Supply",
+        "value": "380–480 VAC ±15%"
+      },
+      {
+        "label": "Application",
+        "value": "Battery energy storage liquid cooling"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-051",
+    "group": "BESS detection & safety",
+    "category": "Fire detection",
+    "brand": "Siemens",
+    "model": "FDA241",
+    "title": "Siemens FDA241 aspirating fire and lithium-ion off-gas particulate detector",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Siemens official product information",
+    "sourceUrl": "https://cache.industry.siemens.com/dl/files/698/109803698/att_1084294/v2/A6V12427026.pdf",
+    "priceUrl": "https://cache.industry.siemens.com/dl/files/698/109803698/att_1084294/v2/A6V12427026.pdf",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Not a standalone BESS safety system. Qualified design and actual applicable approvals required; no sodium-ion suitability claimed.",
+    "summary": "Manufacturer-documented aspirating detection product for fire and lithium-ion battery environments.",
+    "specs": [
+      {
+        "label": "Detection principle",
+        "value": "Dual-wavelength optical sensor"
+      },
+      {
+        "label": "Application",
+        "value": "Fire and lithium-ion off-gas particulate detection"
+      },
+      {
+        "label": "Product type",
+        "value": "Aspirating detector"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-052",
+    "group": "BESS detection & safety",
+    "category": "Fire detection",
+    "brand": "Xtralis",
+    "model": "VESDA-E VEP",
+    "title": "Xtralis VESDA-E VEP aspirating smoke detector",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Xtralis official product information",
+    "sourceUrl": "https://xtralis.com/product/165/vesda-e-vep-aspirating-smoke-detector",
+    "priceUrl": "https://xtralis.com/product/165/vesda-e-vep-aspirating-smoke-detector",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm applicable project design, variant and local certifications with a qualified fire systems professional.",
+    "summary": "Aspirating smoke detection product range for early-warning system integration.",
+    "specs": [
+      {
+        "label": "Product family",
+        "value": "VESDA-E VEP"
+      },
+      {
+        "label": "Detection technology",
+        "value": "Flair optical detection"
+      },
+      {
+        "label": "Example model",
+        "value": "VEP-A00-1P"
+      },
+      {
+        "label": "Configuration",
+        "value": "Confirm specific variant and sampling design"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-053",
+    "group": "BESS detection & safety",
+    "category": "Battery off-gas detection",
+    "brand": "Li-ion Tamer",
+    "model": "GEN 3",
+    "title": "Li-ion Tamer GEN 3 lithium-ion off-gas detection system",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Li-ion Tamer official product information",
+    "sourceUrl": "https://liiontamer.com/wp-content/uploads/Li-ion_Tamer_GEN3_Data-Sheet.pdf",
+    "priceUrl": "https://liiontamer.com/wp-content/uploads/Li-ion_Tamer_GEN3_Data-Sheet.pdf",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Manufacturer data sheet explicitly requires incorporation into a proper safety system. No sodium-ion or regulatory compliance claim.",
+    "summary": "Battery electrolyte-vapour detection product for integration in a qualified lithium-ion safety system.",
+    "specs": [
+      {
+        "label": "Detection",
+        "value": "Lithium-ion electrolyte vapour"
+      },
+      {
+        "label": "System",
+        "value": "Sensing nodes and controller"
+      },
+      {
+        "label": "Additional measurements",
+        "value": "Temperature and humidity at sensing node"
+      },
+      {
+        "label": "Scope",
+        "value": "Not a standalone safety device"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  },
+  {
+    "id": "FE-SKU-054",
+    "group": "Transformers & switchgear",
+    "category": "Transformers",
+    "brand": "Hitachi Energy",
+    "model": "RESIBLOC",
+    "title": "Hitachi Energy RESIBLOC dry-type distribution transformer",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Hitachi Energy official product information",
+    "sourceUrl": "https://www.hitachienergy.com/in/en/products-and-solutions/transformers/distribution-transformers/dry-type-transformers/resibloc-transformers",
+    "priceUrl": "https://www.hitachienergy.com/in/en/products-and-solutions/transformers/distribution-transformers/dry-type-transformers/resibloc-transformers",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Confirm BESS duty, harmonic loading, winding configuration, required capacity and actual project specification.",
+    "summary": "Cast-resin transformer family for engineered electrical balance-of-plant applications.",
+    "specs": [
+      {
+        "label": "Transformer type",
+        "value": "Dry-type cast-resin"
+      },
+      {
+        "label": "Published HV range",
+        "value": "Up to 36 kV"
+      },
+      {
+        "label": "Published LV range",
+        "value": "Up to 24 kV"
+      },
+      {
+        "label": "Configuration",
+        "value": "Project-specific rating, ratio and impedance"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer configurable product family"
+  },
+  {
+    "id": "FE-SKU-055",
+    "group": "Transformers & switchgear",
+    "category": "Switchgear",
+    "brand": "ABB",
+    "model": "SafePlus XT",
+    "title": "ABB SafePlus XT 12 kV 630 A gas-insulated ring main unit",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "ABB official product information",
+    "sourceUrl": "https://new.abb.com/indian-subcontinent/abb-electrification-india/gas-insulated-ring-main-unit-safeplus-xt",
+    "priceUrl": "https://new.abb.com/indian-subcontinent/abb-electrification-india/gas-insulated-ring-main-unit-safeplus-xt",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Manufacturer offers project-specific configuration. Check current environmental requirements, interrupting duties and approvals.",
+    "summary": "Indian manufacturer catalogue-listed distribution switchgear family.",
+    "specs": [
+      {
+        "label": "Rated voltage",
+        "value": "Up to 12 kV"
+      },
+      {
+        "label": "Rated current",
+        "value": "630 A"
+      },
+      {
+        "label": "Insulation",
+        "value": "SF6 gas-insulated"
+      },
+      {
+        "label": "Published enclosure",
+        "value": "IP54"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer configurable product family",
+    "imageUrl": "https://www07.abb.com/images/librariesprovider19/default-album/safeplus-xt-12kv-630a-resize.png",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-056",
+    "group": "Transformers & switchgear",
+    "category": "Switchgear",
+    "brand": "Schneider Electric",
+    "model": "RM6",
+    "title": "Schneider Electric RM6 medium-voltage ring main unit",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Schneider Electric official product information",
+    "sourceUrl": "https://www.se.com/in/en/product-range/967-rm6/",
+    "priceUrl": "https://www.se.com/in/en/product-range/967-rm6/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Check current product selection and available SF6-free alternatives, as well as connection and protection requirements.",
+    "summary": "Manufacturer-listed secondary-distribution switchgear range.",
+    "specs": [
+      {
+        "label": "Voltage",
+        "value": "Up to 24 kV"
+      },
+      {
+        "label": "Equipment type",
+        "value": "Ring main unit"
+      },
+      {
+        "label": "Series",
+        "value": "SeT"
+      },
+      {
+        "label": "Variant",
+        "value": "Project-specific voltage and protection configuration"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-057",
+    "group": "Transformers & switchgear",
+    "category": "Switchgear",
+    "brand": "Siemens",
+    "model": "8DJH 24 blue GIS",
+    "title": "Siemens 8DJH 24 blue GIS medium-voltage switchgear",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Siemens official product information",
+    "sourceUrl": "https://www.siemens.com/en-us/products/energy-systems/8djh24/",
+    "priceUrl": "https://www.siemens.com/en-us/products/energy-systems/8djh24/",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. International product page; confirm Indian model availability and technical requirements.",
+    "summary": "Gas-insulated secondary-distribution switchgear product line with Clean Air insulating medium.",
+    "specs": [
+      {
+        "label": "Rated voltage",
+        "value": "Up to 24 kV"
+      },
+      {
+        "label": "Insulation medium",
+        "value": "F-gas-free Clean Air"
+      },
+      {
+        "label": "Switch technology",
+        "value": "Vacuum interrupter in secondary path"
+      },
+      {
+        "label": "Application",
+        "value": "Secondary distribution"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-058",
+    "group": "BESS electrical accessories",
+    "category": "DC fuses",
+    "brand": "Mersen",
+    "model": "ABAT15AA / ABAT15AD",
+    "title": "Mersen ABAT A 1,500 V DC battery rack fuses",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "fuse",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Mersen official product information",
+    "sourceUrl": "https://www.mersen.com/en/products/abat-fuses-ees/abat-fuses-battery-rack-protection",
+    "priceUrl": "https://www.mersen.com/en/products/abat-fuses-ees/abat-fuses-battery-rack-protection",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. Fuse selection and coordination require qualified electrical review; confirm exact part number and rating.",
+    "summary": "Manufacturer battery-rack overcurrent protection fuse family.",
+    "specs": [
+      {
+        "label": "Rated DC voltage",
+        "value": "1,500 V"
+      },
+      {
+        "label": "Published current range",
+        "value": "100–500 A"
+      },
+      {
+        "label": "Published breaking capacity",
+        "value": "Up to 250 kA"
+      },
+      {
+        "label": "Reference standard",
+        "value": "IEC 60269-7"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family",
+    "imageUrl": "https://www.mersen.com/sites/default/files/styles/article/public/files_imported_ep/PHP-ABAT15AA-ABAT15AD_1500VDCMAX_100-500A_mersen.png.webp?itok=ep2M3QJU",
+    "imageLabel": "Manufacturer product family image; variant appearance may vary"
+  },
+  {
+    "id": "FE-SKU-059",
+    "group": "BESS electrical accessories",
+    "category": "DC contactors",
+    "brand": "TE Connectivity",
+    "model": "ECP series",
+    "title": "TE Connectivity ECP series industrial 1,500 V DC contactors",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "TE Connectivity official product information",
+    "sourceUrl": "https://www.te.com/en/products/relays-and-contactors/contactors/dc-contactors/intersection/industrial-dc-contactors.html",
+    "priceUrl": "https://www.te.com/en/products/relays-and-contactors/contactors/dc-contactors/intersection/industrial-dc-contactors.html",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. ",
+    "summary": "Industrial DC contactor family listed for BESS and other DC infrastructure.",
+    "specs": [
+      {
+        "label": "Maximum family voltage",
+        "value": "Up to 1,500 V DC"
+      },
+      {
+        "label": "Product type",
+        "value": "Industrial DC contactor"
+      },
+      {
+        "label": "Application",
+        "value": "BESS and PV inverters"
+      },
+      {
+        "label": "Selection",
+        "value": "Exact current, coil, switching duty and part number to be quoted"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer product family"
+  },
+  {
+    "id": "FE-SKU-060",
+    "group": "BESS electrical accessories",
+    "category": "Battery connectors",
+    "brand": "Phoenix Contact",
+    "model": "BPC 120 C 25 OG (1571083)",
+    "title": "Phoenix Contact BPC 120 C 25 OG battery connector",
+    "priceMin": null,
+    "priceMax": null,
+    "priceUnit": "unit",
+    "priceBasis": "Supplier quotation required",
+    "sourceName": "Phoenix Contact official product information",
+    "sourceUrl": "https://www.phoenixcontact.com/en-in/products/connector-bpc-120-c-25-og-1571083",
+    "priceUrl": "https://www.phoenixcontact.com/en-in/products/connector-bpc-120-c-25-og-1571083",
+    "priceCheckedOn": "2026-12-26",
+    "priceNote": "No verified public Indian selling price in the linked source. Request a quotation; confirm supplier availability in India, taxes, freight, lead time, compatibility and warranty. ",
+    "summary": "Manufacturer-listed crimp connector for energy storage connections.",
+    "specs": [
+      {
+        "label": "Part number",
+        "value": "1571083"
+      },
+      {
+        "label": "Rated DC voltage",
+        "value": "1,500 V"
+      },
+      {
+        "label": "Rated current",
+        "value": "120 A"
+      },
+      {
+        "label": "Connection",
+        "value": "Crimp; one position, orange"
+      },
+      {
+        "label": "Cable diameter",
+        "value": "7.2–12.4 mm"
+      }
+    ],
+    "active": true,
+    "sourceKind": "manufacturer model"
+  }
+]

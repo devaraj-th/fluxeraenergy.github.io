@@ -10,7 +10,8 @@
     "test": "python -m unittest discover -s tests -v",
     "build:preview": "next build && node scripts/bundle-preview.mjs",
     "dev:frontend": "next dev",
-    "test:worker": "node tests/test_worker.mjs"
+    "test:worker": "node tests/test_worker.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,21 @@
+# Fluxera commercial release — independent acceptance protocol
+Status: **NOT approved**. The local fixture results cannot replace independent or customer review. All external evidence must be provided by a real assessor and approved by a different person, with scope, date, reference and expiry. Do not enter personal/customer data in this document.
+
+## Operations / payment
+- SEC-01: independent security assessment of identity boundary, role/tenant isolation, private storage, input sanitization, CSRF, CSP, rate limits, webhook replay and dependency CVEs. No critical/high unresolved findings.
+- LOAD-01: schedule a provider-approved staging test, then a bounded production observation window. Start at 1 request/sec, gradually reach a mutually agreed peak. Observe platform metrics; stop on 5xx > 1%, elevated errors or degradation; avoid writes, payments and authentication endpoints. Measure actual p95 under agreed workload and compare to agreed SLO. Local fixture is not hosted capacity evidence.
+- DR-01: create an encrypted checkpoint, verify checksum and export; escrow recovery key separately under owner control; place encrypted copy in a separate failure domain. Restore to a fresh isolated D1-compatible database using migration 0010 and scripts/restore-checkpoint.mjs. Reconcile per-table counts, integrity and foreign keys, validate selected legitimate read-only business workflows, record observed RPO/RTO. Never restore into production in this drill. Test provider-native recovery and rollback independently. Recovery does not cover sessions, rate limits, private report files, external merchant state, deployment secrets or hosting config; establish separate protected copies/rehydration procedures.
+- PAY-01: configure dedicated Razorpay test credentials, execute sandbox exact amount checkout, duplicate event, tampered amount, failed payment, refund and entitlement revocation; reconcile merchant dashboard, application state and downloadable report. No live payment until owner approves a real controlled transaction, authorised instrument and amount; verify settlement, receipt, refund and tax workflow.
+- DOC-01: independently compare searchable and scanned English PDF source, rotated scans, mixed pages, merged cells, multi-column tables, contradictory values and low-quality scans. Reconcile every critical numeric value with original; no compliance automatically awarded. Test confidential-file network isolation. OCR capped at five scans, files 12 MB, 100 pages; translations and handwritten pages unsupported.
+
+## Cross-module acceptance
+For every case, log date, tester, approved dataset/reference, expected, actual, evidence reference, pass/fail, severity, remediation, approver, expiry.
+- SITE/SEO: mobile, desktop, keyboard, screen reader, sitemap/canonical, live search indexing and consent.
+- TENDER/NEWS/RESEARCH: independently compare issuer URLs, dates, amendments and quoted terms; review editorial accuracy, currency and commercial usefulness.
+- MARKETPLACE/COMPANIES: verified actual seller signs up, claims or lists product, admin checks specification, buyer searches and submits RFQ, seller quotes, buyer accepts. Verify inventory and consent; sample reference products never represented as verified real stock.
+- RECYCLING: authorized recycler validates scope and material recovery assumptions; real buyer/seller handoff and acceptance.
+- SIZING/FINANCE/LIFECYCLE/PACK/RECYCLING VALUE: independent engineer compares representative projects, supplier data, arithmetic, limits, units, sensitivity and assumptions. Finance model compared to separate cash-flow calculation; no bankability claim.
+- ELIGIBILITY/PREBID/BID EVALUATION: actual issuer RFP and at least two authorized bids; independent evaluator checks every mandatory criterion, exclusions, warranties, evidence and unresolved gaps; review human decision path.
+- REPORTS/MONITOR: customer completes payment and accepted report delivery or subscription with authorized merchant; receipt, renewal, expiration, alerts and refund tested.
+- CRM: real sales lead with consent moves from qualification to quote and recorded outcome; inaccessible to unrelated accounts.
+- SOFTWARE: independent production incident, restore, release and rollback drill; confirm monitoring and documented support escalation.

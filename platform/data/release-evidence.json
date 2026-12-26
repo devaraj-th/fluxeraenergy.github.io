@@ -1,0 +1,29 @@
+{
+  "scope": "isolated automated fixtures only; not production or customer validation",
+  "generatedAt": "2026-12-26T17:02:14.098Z",
+  "suiteResults": {
+    "check": "pass",
+    "python": "pass",
+    "test_command_workspace.mjs": "pass",
+    "test_commercial_workspace.mjs": "pass",
+    "test_decision_center.mjs": "pass",
+    "test_document_review.mjs": "pass",
+    "test_engineering_tools.mjs": "pass",
+    "test_enterprise_quality.mjs": "pass",
+    "test_gateway_reconciliation.mjs": "pass",
+    "test_marketplace_intakes.mjs": "pass",
+    "test_membership.mjs": "pass",
+    "test_operations_safety.mjs": "pass",
+    "test_organic_growth.mjs": "pass",
+    "test_production_worker.mjs": "pass",
+    "test_reference_marketplace.mjs": "pass",
+    "test_release_gates.mjs": "pass",
+    "test_release_operations.mjs": "pass",
+    "test_report_requests.mjs": "pass",
+    "test_revenue_sprint.mjs": "pass",
+    "test_seo_search.mjs": "pass",
+    "test_tender_review.mjs": "pass",
+    "test_worker.mjs": "pass",
+    "all": "pass"
+  }
+}

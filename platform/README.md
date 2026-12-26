@@ -56,3 +56,56 @@ The public site is browseable and records can be saved locally without an accoun
 
 ### Fluxera brand and GitHub production source
 Official logo `public/fluxera.jpeg` is the original file from the existing website repository (`devaraj-th/fluxeraenergy.github.io`). Brand tokens are sourced from its stylesheet: navy `#031b2d`, deep navy `#010f1d`, primary blue `#0d6efb`, primary strong `#0b4fc9`, accent `#7cc4ff`, and light surface `#f4f9ff`. GitHub Pages is static; the production API and survey require backend hosting. Retain the current Pages branch until the custom-domain cutover is validated.
+
+### Assisted marketplace RFQ pipeline
+
+Visitors may submit buying requirements and seller registrations without creating
+an account. A listing-specific quotation request records the selected published
+marketplace record alongside the private request. Under **Administration → Buyer
+& seller requests**, administrators can review a buyer's requirements, search
+published products, manually shortlist suppliers, and record actual follow-up
+and quotation progression. Keyword results are suggestions only; availability,
+supplier verification, consent, and commercial terms must be confirmed manually.
+No external notifications, payments, invoices, automatic introductions, or
+supplier ownership transfers are triggered. Private contacts and notes never
+appear in the public catalogue. Existing registered-user RFQs remain available
+in their authenticated workspace.
+
+Migration `0005_marketplace_matches.sql` adds two tables without modifying
+existing records. The same schema is present in the local FastAPI backend.
+Test with `node tests/test_marketplace_intakes.mjs` and `npm test`; all test
+suppliers and quotations are isolated fixtures, never production inventory.
+
+### Commercial workspace
+
+Signed-in buyers can request a quotation directly from a published product,
+company or recycling provider. The request explicitly authorizes sharing only
+the subject and requirements with the assigned supplier. A listing without an
+authorized supplier manager enters the administrator assignment queue. Buyers
+see their own requests and indicative quotations; suppliers see RFQs explicitly
+assigned to them, subject to current listing entitlement. Guest assisted requests
+remain separate and private; a claim does not expose historical customer data.
+
+Suppliers can request management of Fluxera-assisted marketplace listings. The
+administrator must independently verify authorization before approving the exact
+claim. Access can be revoked. Management does not transfer historical data or
+administrative privilege; role changes and publication review remain separate.
+Supplier-proposed summary and description updates require moderation and reset
+the independent verification flag when applied. New listings still use the
+existing submission and approval workflow.
+
+Suppliers submit an indicative INR quote with tax treatment, delivery lead time,
+validity, warranty and scope. Buyers may express non-binding interest or decline;
+neither action creates a purchase, invoice, payment, or contract. Professional
+service requests for tender intelligence, custom research, BESS bid evaluation,
+supplier membership and recycling use administrator-entered indicative offers
+and recorded fulfilment. Prices are not preconfigured. Fulfilment is not proof
+of payment. External email notifications, automatic subscription entitlement,
+accounting, merchant checkout, and payment reconciliation are not enabled.
+
+Migration `0006_commercial_workspace.sql` adds six bounded tables. Run
+`node tests/test_commercial_workspace.mjs` and `npm test` for authorization,
+isolation, ownership, quote and service workflow regression. The production
+release uses the existing D1 binding and hosted identities; test data belongs
+only to isolated SQLite fixtures or the local preview. Back up production data
+through the supported hosting administration tools before major changes.
