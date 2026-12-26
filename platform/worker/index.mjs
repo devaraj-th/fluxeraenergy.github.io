@@ -342,8 +342,8 @@ async function commercialApi(p,method,body,req,env){
 // Premium report contents are private server assets, never part of static site files.
 const bundledReportAssets={};
 const premiumCatalog={
- 'FE-TI-2026-001':{title:'SECI BESS supplier empanelment',filename:'Fluxera_SECI_BESS_Supplier_Empanelment_Intelligence_2026-12-26.pdf'},
- 'FE-TI-2026-002':{title:'NGEL BESS EPC Tranche I',filename:'Fluxera_NGEL_BESS_Tranche_I_Public_Source_Intelligence_2026-12-26.pdf'},
+ 'FE-TI-2026-001':{title:'SECI BESS supplier empanelment',filename:'Fluxera_SECI_BESS_Supplier_Empanelment_Intelligence_2026-12-26_v2.1.pdf'},
+ 'FE-TI-2026-002':{title:'NGEL BESS EPC Tranche I',filename:'Fluxera_NGEL_BESS_Tranche_I_Public_Source_Intelligence_2026-12-26_v2.1.pdf'},
  'FE-TM-30D':{title:'Tender intelligence · 30-day monitoring access'},
  ...Object.fromEntries(membershipPlans.flatMap(p=>['monthly','annual'].map(b=>[memberSku(p.id,b),{title:p.name+' membership · '+b}])))
 };
@@ -352,7 +352,7 @@ const orderInsert=(db,id,sku,name,company,contact,notes)=>db.prepare("INSERT INT
 const today=()=>now().slice(0,10);
 const safePayLink=s=>{if(!s)return '';try{const u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password&&['rzp.io','razorpay.com','pay.razorpay.com','www.razorpay.com'].includes(u.hostname)&&!u.port)return u.href}catch{}fail(422,'Use a valid hosted Razorpay payment link or leave blank for an offline arrangement.');};
 const orderForBuyer=async(db,req,env,id)=>{const u=await current(db,req,env);const o=await one(db,'SELECT p.* FROM premium_orders p WHERE p.id=? AND p.buyer_email=? AND '+membershipOrderOwnerSQL,id,u.email.toLowerCase(),u.id);if(!o)fail(404,'Order not found.');return [await logicalOrder(db,o,env),u]};
-const assetKey=sku=>'premium/'+sku+'/2026-12-26.pdf';
+const assetKey=sku=>'premium/'+sku+'/'+'2026-12-26-v2.1.pdf';
 async function assetAvailable(env,sku){
  if(env.REPORTS){if(await env.REPORTS.head(assetKey(sku)))return true;if(bundledReportAssets[sku]){await env.REPORTS.put(assetKey(sku),Uint8Array.from(atob(bundledReportAssets[sku]),c=>c.charCodeAt(0)),{httpMetadata:{contentType:'application/pdf'}});return true}}
  return !!bundledReportAssets[sku];
