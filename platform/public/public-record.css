@@ -17,3 +17,19 @@
 .record-header-actions a{color:var(--ink)}.record-header-actions .record-start{color:white;background:#155bd6;padding:8px 12px;border-radius:7px}
 @media(max-width:1100px){.header-inner{flex-wrap:wrap;gap:.75rem}.header-inner nav{order:3;width:100%;flex-wrap:wrap}.record-header-actions{margin-left:auto}.header-inner .brand{font-size:1.15rem}}
 @media(max-width:500px){.header-inner{width:calc(100% - 28px)}.record-header-actions{gap:8px;font-size:.8rem;flex-wrap:wrap}.header-inner nav{gap:8px 14px}.header-inner .brand img{width:33px;height:33px}}
+
+/* Consistent white-and-blue wordmark and navigation on indexable articles. */
+:root{--shell:#071f36;--shell-text:#e3edf7;--shell-muted:#b7c9db;--accent:#7cc4ff;--blue:#0b4fc9;--bg:#f5f8fc}
+.site-header{background:var(--shell);border-bottom:1px solid #29445b;box-shadow:none}
+.site-header .brand{color:#fff;text-decoration:none;letter-spacing:-.055em;font-weight:780}
+.site-header .brand-accent{color:var(--accent);font-weight:430;margin-left:3px}
+.site-header .brand img{background:#fff;border:1px solid #ffffffbc;border-radius:50%;object-fit:cover}
+.site-header nav a,.record-header-actions a{color:var(--shell-text)}
+.site-header nav a:hover,.record-header-actions a:hover{color:var(--accent);text-decoration:none}
+.record-header-actions .record-start{color:var(--shell);background:var(--accent);border-radius:5px}
+.record-header-actions .record-start:hover{background:#a6d8ff;color:var(--shell)}
+.site-header :is(a,button):focus-visible,footer a:focus-visible{outline-color:var(--accent)}
+footer{background:var(--shell);color:var(--shell-muted)}
+footer a{color:var(--shell-text)}
+footer a:hover{color:var(--accent)}
+.primary{background:var(--blue)}.primary,.secondary{border-radius:5px}
