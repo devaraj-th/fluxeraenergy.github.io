@@ -258,3 +258,128 @@ body{background:var(--surface);font-size:16px;line-height:1.6}
  .discovery-header .nav-search{display:inline-flex;align-items:center;justify-content:center}
 }
 @media(max-width:340px){.discovery-header .brand{font-size:15px}.discovery-header .brand-mark{width:24px;height:24px}.discovery-header .discovery-start{padding-inline:5px}.discovery-header .nav-actions{gap:2px}.discovery-header .nav-search,.discovery-header .mobile-toggle{width:25px}}
+
+/* Fluxera visual identity — one white/blue wordmark, one navy shell.
+   Shared across public discovery and the commercial/engineering workflows. */
+:root{
+  --flux-shell:#071f36;
+  --flux-wordmark:#fff;
+  --flux-accent:#7cc4ff;
+  --flux-shell-text:#e3edf7;
+  --flux-shell-muted:#b7c9db;
+  --flux-blue:#0b4fc9;
+  --flux-blue-hover:#073fa4;
+  --flux-canvas:#fff;
+  --flux-subtle:#f5f8fc;
+  --flux-border:#dde5ee;
+}
+.header.discovery-header{
+  background:var(--flux-shell);border-bottom:1px solid #213c55;
+  color:var(--flux-wordmark);box-shadow:none
+}
+.header.discovery-header .brand,.discovery-footer .brand{color:var(--flux-wordmark)}
+.header.discovery-header .brand-energy,.discovery-footer .brand-energy{color:var(--flux-accent)}
+.header.discovery-header .brand-mark,.discovery-footer .brand-mark{
+  background:#fff;border:1px solid #ffffffbc;border-radius:50%;object-fit:cover
+}
+.discovery-header .discovery-nav a{color:var(--flux-shell-text);font-weight:560;letter-spacing:-.005em}
+.discovery-header .discovery-nav a:hover,.discovery-header .discovery-nav a.active{
+  color:var(--flux-accent);border-bottom-color:var(--flux-accent);background:transparent
+}
+.discovery-header .discovery-signin,.discovery-header .icon-button,.discovery-header .account-menu summary{color:var(--flux-shell-text)}
+.discovery-header .discovery-signin:hover,.discovery-header .account-menu summary:hover{color:var(--flux-accent)}
+.discovery-header .icon-button:hover{background:#ffffff12;color:var(--flux-accent)}
+.discovery-header .discovery-start.btn.primary{background:var(--flux-accent);color:var(--flux-shell);border:1px solid transparent;border-radius:5px}
+.discovery-header .discovery-start.btn.primary:hover{background:#a6d8ff;color:var(--flux-shell)}
+.discovery-header :is(a,button,summary):focus-visible,.discovery-footer :is(a,button,summary):focus-visible{
+  outline-color:var(--flux-accent);outline-offset:3px
+}
+.discovery-header .account-popover :is(a,button):focus-visible{outline-color:var(--flux-blue)}
+.discovery-footer{background:var(--flux-shell);color:var(--flux-shell-muted);padding-top:52px}
+.discovery-footer h3{color:var(--flux-wordmark);font-weight:650;letter-spacing:-.01em}
+.discovery-footer .footer-main a:not(.brand),.discovery-footer .footer-link{color:var(--flux-shell-muted)}
+.discovery-footer .footer-main a:not(.brand):hover,.discovery-footer .footer-link:hover{color:var(--flux-accent)}
+.discovery-footer .footer-bottom{border-color:#29445b;color:var(--flux-shell-muted)}
+.discovery-footer .home-share{color:var(--flux-shell-text)}
+/* Public homepage: luminous white canvas, confident typography and editorial imagery.
+   Functional modules, account controls and existing data remain untouched. */
+.discovery-home{background:var(--flux-canvas)}
+.discovery-home .container{width:min(1280px,calc(100% - 80px))}
+.discovery-hero{background:var(--flux-canvas);padding:56px 0 42px;border-color:var(--flux-border)}
+.discovery-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px}
+.discovery-hero-copy{padding:18px 0}
+.discovery-brand-label{color:var(--flux-blue);font-size:.875rem;letter-spacing:.13em;margin-bottom:20px}
+.discovery-hero h1{color:var(--flux-shell);font-size:clamp(2.75rem,4.65vw,4.5rem);line-height:1.025;letter-spacing:-.055em;font-weight:730;text-wrap:balance}
+.discovery-hero-copy>p:last-child{font-size:clamp(1.06rem,1.4vw,1.23rem);color:#445d73;line-height:1.6;margin-top:24px}
+.discovery-hero-image{aspect-ratio:1.56;border-radius:8px;box-shadow:0 14px 34px #071f3612}
+.discovery-hero-image figcaption{background:#071f36e8;font-size:.75rem;right:12px;bottom:12px;padding:4px 9px}
+.journey-grid{gap:20px;margin-top:30px}
+.journey-card{border-color:var(--flux-border);background:var(--flux-subtle);border-radius:8px;padding:28px;gap:18px}
+.journey-card>svg{color:var(--flux-blue)}
+.journey-card h2{font-size:1.42rem;color:var(--flux-shell);font-weight:680}
+.journey-card p{font-size:1rem;line-height:1.55;margin-bottom:20px;max-width:520px}
+.discovery-home .btn,.discovery-journey-head .btn{border-radius:5px;font-size:.9rem;min-height:46px;font-weight:650}
+.discovery-home .btn.primary{background:var(--flux-blue);color:#fff}
+.discovery-home .btn.primary:hover{background:var(--flux-blue-hover)}
+.discovery-home .btn.outline{border-color:var(--flux-blue);background:#fff;color:var(--flux-blue)}
+.discovery-home .btn.outline:hover{background:#edf5ff}
+.discovery-home .btn svg,.discovery-journey-head .btn svg,.discovery-home .discovery-link svg,.discovery-home .ecosystem-strip a svg:last-child{display:none}
+.discovery-home .journey-card .btn,.conversion-actions .btn{justify-content:center}
+.discovery-section{padding-top:54px;padding-bottom:54px}
+.discovery-home>.discovery-section+.discovery-section{border-top:1px solid var(--flux-border)}
+.discovery-heading{margin-bottom:25px;gap:18px}
+.discovery-heading h2{font-size:clamp(1.7rem,3vw,2.25rem);font-weight:690;color:var(--flux-shell);letter-spacing:-.04em}
+.discovery-link{color:var(--flux-blue);font-size:.95rem;font-weight:650}
+.discovery-three,.discovery-feature-grid,.discovery-tools{gap:20px}
+.discovery-tile,.discovery-feature{border-color:var(--flux-border);border-radius:7px;padding:26px;gap:12px;box-shadow:none}
+.discovery-tile:hover{border-color:#98bbf0;box-shadow:0 8px 22px #071f360b}
+.discovery-tile h3,.discovery-feature h3{color:var(--flux-shell);font-size:1.18rem}
+.discovery-tile p,.discovery-feature p{font-size:1rem;color:#445d73;line-height:1.55}
+.discovery-tile>svg{color:var(--flux-blue);margin-bottom:3px}
+.feature-label{color:var(--flux-blue);font-size:.86rem;line-height:1.4}
+.discovery-feature small,.discovery-note{font-size:.84rem;color:#52677e}
+.discovery-engineering{background:var(--flux-subtle);border-color:var(--flux-border)}
+.discovery-tools .discovery-tile{padding:23px}
+.ecosystem-strip{gap:16px}
+.ecosystem-strip a{border-color:var(--flux-border);border-radius:7px;padding:23px;color:var(--flux-shell)}
+.discovery-conversion{background:var(--flux-shell);border-radius:8px;padding:40px 44px}
+.discovery-conversion h2{font-size:clamp(1.65rem,3vw,2.3rem);font-weight:680}
+.discovery-conversion p{color:var(--flux-shell-text);font-size:1rem}
+.discovery-conversion .btn.lime{background:var(--flux-accent);color:var(--flux-shell)}
+.discovery-conversion .btn.lime:hover{background:#a6d8ff}
+.discovery-conversion .btn.ghost{border-color:#7792ad}
+.discovery-conversion .btn.ghost:hover{background:#ffffff12}
+.conversion-actions small{color:var(--flux-shell-muted)}
+.discovery-journey-head{background:var(--flux-subtle);border-color:var(--flux-border)}
+@media(max-width:1120px){
+  .discovery-home .container{width:calc(100% - 56px)}
+  .discovery-hero-grid{gap:36px}
+  .discovery-tile,.discovery-feature{padding:22px}
+}
+@media(max-width:1000px){
+  .discovery-header .discovery-nav{background:var(--flux-shell);border-color:#29445b;box-shadow:0 14px 24px #071f3626}
+  .discovery-header .discovery-nav a{color:var(--flux-shell-text);padding:13px 12px;border:0;border-radius:5px}
+  .discovery-header .discovery-nav a:hover,.discovery-header .discovery-nav a.active{background:#193652;color:var(--flux-accent);border:0}
+  .discovery-hero-grid{gap:28px}
+  .discovery-hero{padding:42px 0 34px}
+}
+@media(max-width:720px){
+  .discovery-home .container{width:calc(100% - 36px)}
+  .discovery-hero{padding:33px 0 27px}
+  .discovery-hero-copy{padding:0}
+  .discovery-brand-label{margin-bottom:12px;font-size:.8rem}
+  .discovery-hero h1{font-size:clamp(2.45rem,8.8vw,3.5rem);text-wrap:initial}
+  .discovery-hero-copy>p:last-child{margin-top:15px;font-size:1.05rem}
+  .journey-grid{margin-top:0;gap:12px}
+  .journey-card{padding:18px;gap:10px}
+  .journey-card h2{font-size:1.25rem}
+  .journey-card p{font-size:.96rem;margin-bottom:13px}
+  .discovery-hero-image{aspect-ratio:2.05;box-shadow:none}
+  .discovery-section{padding:35px 0}
+  .discovery-heading{margin-bottom:17px}
+  .discovery-three,.discovery-feature-grid,.discovery-tools{gap:12px}
+  .discovery-tile,.discovery-feature,.discovery-tools .discovery-tile{padding:20px}
+  .discovery-conversion{padding:27px}
+  .discovery-footer{padding-top:35px}
+}
+@media(max-width:400px){.discovery-header .discovery-start.btn.primary{min-height:40px}.discovery-hero-image{aspect-ratio:2.25}}
