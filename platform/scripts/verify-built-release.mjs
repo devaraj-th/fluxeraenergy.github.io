@@ -16,7 +16,7 @@ for(const file of pages){
  assert.equal(r.headers.get('X-Fluxera-Internal-Script-Hashes'),null,route);
  assert.equal((await request(route,'HEAD')).status,200,route);
  assert.equal(r.headers.get('x-content-type-options'),'nosniff');
- if(/^\/(admin|workspace|orders|search)\//.test(route))assert.match(r.headers.get('x-robots-tag'),/noindex/,route);
+ if(/^\/(admin|workspace|orders|search|project-intelligence)\//.test(route))assert.match(r.headers.get('x-robots-tag'),/noindex/,route);
  for(const m of html.matchAll(/(?:src|href)="(\/_next\/static\/[^"#?]+\.(?:js|css))(?:\?[^"]*)?"/g))deps.add(m[1]);
 }
 assert(pages.length>=20);
@@ -40,5 +40,5 @@ for(const route of ['/business/','/home-energy/','/intelligence/']){
  const html=await r.text();assert(html.includes('rel="canonical" href="https://fluxeraenergy.com'+route+'"'),route+' canonical');
  assert.equal((html.match(/<h1(?:\s|>)/g)||[]).length,1,route+' H1');
 }
-for(const route of ['/tenders/','/news/','/research/','/marketplace/','/recycling/','/companies/','/about/','/privacy/','/search/','/workspace/','/solutions/','/tender-monitor/','/bess-calculator/','/tools/','/bess-financial-calculator/','/battery-life-cycle/','/tender-eligibility/','/prebid-review/','/bid-evaluation/','/battery-pack-calculator/','/recycling-value-calculator/','/orders/','/admin/','/membership/','/resources/','/decision-center/'])assert.equal((await request(route)).status,200,route);
+for(const route of ['/tenders/','/news/','/research/','/marketplace/','/recycling/','/companies/','/about/','/privacy/','/search/','/workspace/','/solutions/','/tender-monitor/','/bess-calculator/','/tools/','/bess-financial-calculator/','/battery-life-cycle/','/tender-eligibility/','/prebid-review/','/bid-evaluation/','/battery-pack-calculator/','/recycling-value-calculator/','/orders/','/admin/','/membership/','/resources/','/decision-center/','/project-intelligence/'])assert.equal((await request(route)).status,200,route);
 console.log('Discovery redesign: six primary routes, both audience journeys, no homepage email delivery claim, 26 previous routes and new canonical metadata passed.');
