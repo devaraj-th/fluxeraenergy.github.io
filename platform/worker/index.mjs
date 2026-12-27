@@ -3,6 +3,7 @@ import demoRecords from '../data/demo.json' with {type:'json'};
 import launchRecords from '../data/launch.json' with {type:'json'};
 import membershipPlans from '../data/membership.json' with {type:'json'};
 import sourcedProducts from '../data/reference-products.json' with {type:'json'};
+import {validateProjectDraft,projectQuoteScope} from '../data/project-schema.mjs';
 const KINDS=['tenders','news','research','marketplace','recycling','companies'];
 const roles=['buyer','supplier','company_admin','editor','admin'];
 const statuses=['pending','draft','published','rejected'];
@@ -127,8 +128,8 @@ async function requireKind(db,req,env,kind){if(membershipEnabled(env)&&restricte
 async function requireRecordAccess(db,req,env,id){if(!membershipEnabled(env)||!id)return;const row=await one(db,'SELECT kind FROM records WHERE id=?',id);if(row)await requireKind(db,req,env,row.kind);}
 const slotsSQL="(SELECT COUNT(*) FROM membership_seller_intakes WHERE user_id=?) + (SELECT COUNT(*) FROM records WHERE owner_id=? AND kind='marketplace' AND status IN ('pending','draft','published')) + (SELECT COUNT(*) FROM listing_claims WHERE user_id=? AND status IN ('pending','approved'))";
 async function listingCapacity(db,u,m){if(m.id==='admin'||m.id==='legacy')return;const r=await one(db,'SELECT '+slotsSQL+' AS used',u.id,u.id,u.id);if(r.used>=m.listings)fail(409,'Your membership product listing limit has been reached.');}
-async function logicalOrder(db,o,env){if(!o)return o;const m=await one(db,'SELECT plan,billing FROM membership_order_accounts WHERE order_id=?',o.id);return m?{...o,sku:memberSku(m.plan,m.billing)}:o;}
-const membershipOrderOwnerSQL="(NOT EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=p.id) OR EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=p.id AND m.user_id=?))";
+async function logicalOrder(db,o,env){if(!o)return o;const m=await one(db,'SELECT plan,billing FROM membership_order_accounts WHERE order_id=?',o.id);if(m)return {...o,sku:memberSku(m.plan,m.billing)};const project=await one(db,'SELECT project_id,project_revision FROM project_order_accounts WHERE order_id=?',o.id);return project?{...o,sku:'FE-PI-REVIEW',project_id:project.project_id,project_revision:project.project_revision}:o;}
+const membershipOrderOwnerSQL="(NOT EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=p.id) OR EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=p.id AND m.user_id=?)) AND (NOT EXISTS(SELECT 1 FROM project_order_accounts a WHERE a.order_id=p.id) OR EXISTS(SELECT 1 FROM project_order_accounts a WHERE a.order_id=p.id AND a.user_id=?))";
 async function membershipApi(p,method,body,req,env){
  const db=env.DB;
  if(p==='/membership'&&method==='GET'){
@@ -345,20 +346,21 @@ const premiumCatalog={
  'FE-TI-2026-001':{title:'SECI BESS supplier empanelment',filename:'Fluxera_SECI_BESS_Supplier_Empanelment_Intelligence_2026-12-26_v2.1.pdf'},
  'FE-TI-2026-002':{title:'NGEL BESS EPC Tranche I',filename:'Fluxera_NGEL_BESS_Tranche_I_Public_Source_Intelligence_2026-12-26_v2.1.pdf'},
  'FE-TM-30D':{title:'Tender intelligence · 30-day monitoring access'},
+ 'FE-PI-REVIEW':{title:'Fluxera professional project review'},
  ...Object.fromEntries(membershipPlans.flatMap(p=>['monthly','annual'].map(b=>[memberSku(p.id,b),{title:p.name+' membership · '+b}])))
 };
 const validOrderId=id=>typeof id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id);
 const orderInsert=(db,id,sku,name,company,contact,notes)=>db.prepare("INSERT INTO premium_orders(id,sku,buyer_email,buyer_name,company,notes,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(id,sku,contact,name,company,notes,now(),now());
 const today=()=>now().slice(0,10);
 const safePayLink=s=>{if(!s)return '';try{const u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password&&['rzp.io','razorpay.com','pay.razorpay.com','www.razorpay.com'].includes(u.hostname)&&!u.port)return u.href}catch{}fail(422,'Use a valid hosted Razorpay payment link or leave blank for an offline arrangement.');};
-const orderForBuyer=async(db,req,env,id)=>{const u=await current(db,req,env);const o=await one(db,'SELECT p.* FROM premium_orders p WHERE p.id=? AND p.buyer_email=? AND '+membershipOrderOwnerSQL,id,u.email.toLowerCase(),u.id);if(!o)fail(404,'Order not found.');return [await logicalOrder(db,o,env),u]};
+const orderForBuyer=async(db,req,env,id)=>{const u=await current(db,req,env);const o=await one(db,'SELECT p.* FROM premium_orders p WHERE p.id=? AND p.buyer_email=? AND '+membershipOrderOwnerSQL,id,u.email.toLowerCase(),u.id,u.id);if(!o)fail(404,'Order not found.');return [await logicalOrder(db,o,env),u]};
 const assetKey=sku=>'premium/'+sku+'/'+'2026-12-26-v2.1.pdf';
 async function assetAvailable(env,sku){
  if(env.REPORTS){if(await env.REPORTS.head(assetKey(sku)))return true;if(bundledReportAssets[sku]){await env.REPORTS.put(assetKey(sku),Uint8Array.from(atob(bundledReportAssets[sku]),c=>c.charCodeAt(0)),{httpMetadata:{contentType:'application/pdf'}});return true}}
  return !!bundledReportAssets[sku];
 }
 async function leadRows(db){
- const orders=await many(db,"SELECT 'order:'||id AS lead_key, 'Premium order' AS source,buyer_name AS name,company,buyer_email AS email,'' AS phone,sku AS subject,notes AS details,status AS source_status,created_at FROM premium_orders ORDER BY created_at DESC LIMIT 1000");
+ const orders=await many(db,"SELECT 'order:'||p.id AS lead_key, 'Premium order' AS source,p.buyer_name AS name,p.company,p.buyer_email AS email,'' AS phone,CASE WHEN a.order_id IS NOT NULL THEN 'FE-PI-REVIEW' ELSE p.sku END AS subject,p.notes AS details,p.status AS source_status,p.created_at FROM premium_orders p LEFT JOIN project_order_accounts a ON a.order_id=p.id ORDER BY p.created_at DESC LIMIT 1000");
  const intakes=await many(db,"SELECT 'intake:'||id AS lead_key, CASE intent WHEN 'sell' THEN 'Supplier' ELSE 'Buyer' END AS source,name,company,email,phone,product AS subject,details,status AS source_status,created_at FROM marketplace_intakes ORDER BY created_at DESC LIMIT 1000");
  const survey=await many(db,"SELECT 'survey:'||s.id AS lead_key,'Website survey' AS source,s.name,s.company,s.email,'' AS phone,s.interest AS subject,s.challenge AS details,'received' AS source_status,s.created_at FROM visitor_surveys s WHERE s.consent=1 AND s.email<>'' AND NOT EXISTS (SELECT 1 FROM premium_orders p WHERE p.id=s.id) ORDER BY s.created_at DESC LIMIT 1000");
  const services=await many(db,"SELECT 'service:'||s.id AS lead_key,'Professional service' AS source,u.name,'' AS company,u.email,'' AS phone,s.service AS subject,s.scope AS details,s.status AS source_status,s.created_at FROM commercial_service_requests s JOIN users u ON u.id=s.user_id ORDER BY s.created_at DESC LIMIT 1000");
@@ -425,7 +427,7 @@ async function revenueApi(p,method,body,req,env){
  }
  if(p==='/premium/orders'&&method==='GET'){
   const u=await current(db,req,env);
-  const orders=await many(db,'SELECT p.id,p.sku,p.status,p.amount_paise,p.terms,p.valid_until,p.payment_link,p.paid_at,p.entitlement_until,p.created_at FROM premium_orders p WHERE p.buyer_email=?'+(membershipEnabled(env)?' AND '+membershipOrderOwnerSQL:'')+' ORDER BY p.created_at DESC LIMIT 200',u.email.toLowerCase(),...(membershipEnabled(env)?[u.id]:[]));
+  const orders=await many(db,'SELECT p.id,p.sku,p.status,p.amount_paise,p.terms,p.valid_until,p.payment_link,p.paid_at,p.entitlement_until,p.created_at FROM premium_orders p WHERE p.buyer_email=?'+' AND '+membershipOrderOwnerSQL+' ORDER BY p.created_at DESC LIMIT 200',u.email.toLowerCase(),u.id,u.id);
   const logical=await Promise.all(orders.map(o=>logicalOrder(db,o,env)));return json({orders:logical.map(o=>({...o,title:premiumCatalog[o.sku].title})),membership_payments_ready:membershipPaymentsReady(env)});
  }
  const match=p.match(/^\/premium\/orders\/([^/]+)\/(accept|download)$/);
@@ -449,7 +451,7 @@ async function revenueApi(p,method,body,req,env){
  }
  if(p==='/premium/monitor'&&method==='GET'){
   const u=await current(db,req,env);
-  const active=await one(db,"SELECT entitlement_until FROM premium_orders WHERE buyer_email=? AND sku='FE-TM-30D' AND status='paid' AND entitlement_until>?"+' AND NOT EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=premium_orders.id)'+' ORDER BY entitlement_until DESC LIMIT 1',u.email.toLowerCase(),now());
+  const active=await one(db,"SELECT entitlement_until FROM premium_orders WHERE buyer_email=? AND sku='FE-TM-30D' AND status='paid' AND entitlement_until>?"+' AND NOT EXISTS(SELECT 1 FROM membership_order_accounts m WHERE m.order_id=premium_orders.id) AND NOT EXISTS(SELECT 1 FROM project_order_accounts a WHERE a.order_id=premium_orders.id)'+' ORDER BY entitlement_until DESC LIMIT 1',u.email.toLowerCase(),now());
   const member=membershipEnabled(env)?await activeMembership(db,u,env):null;
   if(!active&&!member)fail(403,'An active paid monitoring subscription is required.');
   const day=new Date(Date.now()+330*60000).toISOString().slice(0,10);
@@ -523,9 +525,10 @@ async function revenueApi(p,method,body,req,env){
 // The logical checkpoint lives only in a private R2 binding and is encrypted
 // with a separate server-only AES-GCM key. No public or MCP response contains rows.
 export const RECOVERY_TABLES_V10=['users','site_identities','records','saved','alerts','enquiries','newsletter','audit','visitor_surveys','marketplace_intakes','marketplace_publications','marketplace_request_targets','marketplace_matches','listing_claims','listing_managers','commercial_rfqs','commercial_quotes','commercial_service_requests','listing_update_requests','premium_orders','crm_lead_state','supplier_verification','gateway_payment_links','tender_source_reviews','release_state'];
-export const RECOVERY_TABLES=[...RECOVERY_TABLES_V10,'membership_order_accounts','membership_seller_intakes','membership_report_claims'];
-export const recoveryTablesForVersion=v=>v==='0010'?RECOVERY_TABLES_V10:v==='0011'?RECOVERY_TABLES:null;
-const RECOVERY_SCHEMA='0011',MAX_RECOVERY_ROWS=4000,MAX_RECOVERY_BYTES=6*1024*1024;
+export const RECOVERY_TABLES_V11=[...RECOVERY_TABLES_V10,'membership_order_accounts','membership_seller_intakes','membership_report_claims'];
+export const RECOVERY_TABLES=[...RECOVERY_TABLES_V11,'project_workspaces','project_order_accounts'];
+export const recoveryTablesForVersion=v=>v==='0010'?RECOVERY_TABLES_V10:v==='0011'?RECOVERY_TABLES_V11:v==='0013'?RECOVERY_TABLES:null;
+const RECOVERY_SCHEMA='0013',MAX_RECOVERY_ROWS=4000,MAX_RECOVERY_BYTES=6*1024*1024;
 const recoveryReady=env=>!demoMode(env)&&!!env.REPORTS&&/^[a-f0-9]{64}$/i.test(env.FLUXERA_RECOVERY_KEY||'');
 async function recoveryKey(env){
  if(!recoveryReady(env))fail(503,'Private recovery storage or encryption is not configured.');
@@ -622,6 +625,103 @@ async function operationsApi(p,method,body,req,env){
  if(p==='/admin/operations/sandbox-link'&&method==='POST')return json(await sandboxLinkCheck(env,str(body,'link_id',8,85),body.expected_paise));
  fail(404,'Operations endpoint not found.');
 }
+// Private project workflow; ownership and optimistic revision checks are server-side.
+// Only an explicitly reviewed scope is submitted for a professional service quotation.
+function projectData(raw){try{return validateProjectDraft(raw)}catch(e){fail(422,e.message)}}
+function projectRevision(body){if(!Number.isSafeInteger(body.revision)||body.revision<1)fail(422,'A valid saved project revision is required.');return body.revision}
+async function ownedProject(db,u,id){if(!validOrderId(id))fail(404,'Project not found.');const r=await one(db,'SELECT * FROM project_workspaces WHERE id=? AND user_id=?',id,u.id);if(!r)fail(404,'Project not found.');return r}
+function projectPublic(r){return {id:r.id,revision:r.revision,status:r.status,data:JSON.parse(r.data_json),decision:r.decision,decision_note:r.decision_note,decided_at:r.decided_at,created_at:r.created_at,updated_at:r.updated_at}}
+async function pinProjectTender(db,d,previous){
+ const id=d.tender.recordId;if(!id)return d;
+ const r=await one(db,"SELECT id,title,meta FROM records WHERE id=? AND kind='tenders' AND status='published' AND verified=1 AND demo=0",id);
+ if(!r){if(previous?.tender.recordId===id){d.tender.reference=previous.tender.reference;d.tender.source=previous.tender.source;return d}fail(422,'Choose a currently published, verified Fluxera tender or clear the selection.')}
+ const meta=JSON.parse(r.meta||'{}');d.tender.reference=String(meta.reference||r.title).slice(0,180);const source=String(meta.source||'');try{const u=new URL(source);d.tender.source=u.protocol==='https:'&&!u.username&&!u.password?source.slice(0,500):''}catch{d.tender.source=''};return d;
+}
+async function projectView(db,u,r){
+ const orders=await many(db,"SELECT a.order_id,a.project_revision,a.created_at,a.delivered_at,o.status,o.amount_paise,o.paid_at,o.notes AS shared_scope,CASE WHEN o.status='paid' THEN a.delivered_text ELSE '' END AS delivered_text,CASE WHEN o.status='paid' THEN a.reviewer ELSE '' END AS reviewer,CASE WHEN o.status='paid' THEN a.evidence_ref ELSE '' END AS evidence_ref FROM project_order_accounts a JOIN premium_orders o ON o.id=a.order_id WHERE a.project_id=? AND a.user_id=? ORDER BY a.created_at DESC LIMIT 100",r.id,u.id);
+ const history=await many(db,"SELECT action,created_at FROM audit WHERE target_id=? AND actor_id=? AND action LIKE 'project:%' ORDER BY created_at DESC,id DESC LIMIT 50",r.id,u.id);
+ return {...projectPublic(r),orders,history};
+}
+async function projectsApi(p,method,body,req,env){
+ const db=env.DB;
+ if(p==='/admin/project-orders'&&method==='GET'){
+  await current(db,req,env,['admin']);
+  const rows=await many(db,"SELECT a.order_id,a.project_id,a.project_revision,a.created_at,a.delivered_at,a.reviewer,a.evidence_ref,o.status,o.buyer_name,o.buyer_email,o.amount_paise,o.notes AS shared_scope FROM project_order_accounts a JOIN premium_orders o ON o.id=a.order_id ORDER BY a.created_at DESC LIMIT 200");
+  return json({orders:rows});
+ }
+ const delivery=p.match(/^\/admin\/project-orders\/([^/]+)\/deliver$/);
+ if(delivery&&method==='POST'){
+  const owner=await current(db,req,env,['admin']),id=delivery[1];if(!validOrderId(id))fail(404,'Review order not found.');
+  const r=await one(db,"SELECT a.order_id,a.delivered_at,o.status FROM project_order_accounts a JOIN premium_orders o ON o.id=a.order_id WHERE a.order_id=?",id);
+  if(!r)fail(404,'Review order not found.');if(r.status!=='paid'||r.delivered_at)fail(409,'A verified paid order with no prior delivery is required.');
+  if(body.confirm!==true)fail(422,'Confirm that the written findings are complete and ready to deliver.');
+  const findings=str(body,'findings',30,12000),reviewer=str(body,'reviewer',2,180),evidence=str(body,'evidence_ref',5,1000),ts=now();
+  const result=await run(db,"UPDATE project_order_accounts SET delivered_text=?,reviewer=?,evidence_ref=?,delivered_at=? WHERE order_id=? AND delivered_at IS NULL AND EXISTS(SELECT 1 FROM premium_orders WHERE id=? AND status='paid')",findings,reviewer,evidence,ts,id,id);
+  if((result.meta?.changes??result.changes??0)!==1)fail(409,'Order status changed. Refresh before delivery.');
+  await audit(db,owner.id,'project-review:delivered',id);return json({ok:true,delivered_at:ts});
+ }
+ if(!p.startsWith('/projects')||p.startsWith('/projects-other'))fail(404,'Not found.');
+ const u=await current(db,req,env);
+ if(p==='/projects'&&method==='GET'){
+  const rows=await many(db,'SELECT * FROM project_workspaces WHERE user_id=? ORDER BY updated_at DESC LIMIT 50',u.id);
+  return json({projects:rows.map(r=>({id:r.id,title:JSON.parse(r.data_json).title,application:JSON.parse(r.data_json).application,revision:r.revision,status:r.status,decision:r.decision,updated_at:r.updated_at})),gateway_ready:gatewayReady(env)});
+ }
+ if(p==='/projects'&&method==='POST'){
+  const id=str(body,'id',36,36);if(!validOrderId(id))fail(422,'Invalid project request ID.');
+  const existing=await one(db,'SELECT * FROM project_workspaces WHERE id=? AND user_id=?',id,u.id);if(existing)return json(projectPublic(existing));
+  const d=await pinProjectTender(db,projectData(body.data),null),ts=now();
+  const result=await run(db,"INSERT INTO project_workspaces(id,user_id,data_json,created_at,updated_at) SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM project_workspaces WHERE user_id=?)<50 ON CONFLICT(id) DO NOTHING",id,u.id,JSON.stringify(d),ts,ts,u.id);
+  const saved=await one(db,'SELECT * FROM project_workspaces WHERE id=? AND user_id=?',id,u.id);if(!saved)fail(409,'Project could not be created or the 50-project account limit is reached.');
+  if((result.meta?.changes??result.changes??0)===1)await audit(db,u.id,'project:created',id);
+  return json(projectPublic(saved),201);
+ }
+ const match=p.match(/^\/projects\/([^/]+)(?:\/(decision|archive|order))?$/);if(!match)fail(404,'Project not found.');
+ const [,id,action]=match,r=await ownedProject(db,u,id);
+ if(!action&&method==='GET'){const out=await projectView(db,u,r);return json({...out,gateway_ready:gatewayReady(env)})}
+ if(!action&&method==='PATCH'){
+  const revision=projectRevision(body);if(r.status!=='active'||r.revision!==revision)fail(409,'Project or revision changed. Reopen the latest saved version.');
+  const d=await pinProjectTender(db,projectData(body.data),JSON.parse(r.data_json)),encoded=JSON.stringify(d);if(encoded===r.data_json)return json(projectPublic(r));
+  const ts=now(),result=await run(db,"UPDATE project_workspaces SET data_json=?,revision=revision+1,decision='undecided',decision_note='',decided_at=NULL,updated_at=? WHERE id=? AND user_id=? AND status='active' AND revision=?",encoded,ts,id,u.id,revision);
+  if((result.meta?.changes??result.changes??0)!==1)fail(409,'Project changed. Reopen the latest version.');
+  await audit(db,u.id,'project:saved-v'+(revision+1),id);return json(projectPublic(await ownedProject(db,u,id)));
+ }
+ if(action==='archive'&&method==='POST'){
+  const revision=projectRevision(body),status=body.archived===true?'archived':'active';if(typeof body.archived!=='boolean'||body.confirm!==true)fail(422,'Confirm the archive or restore action.');
+  if(r.revision!==revision)fail(409,'Project changed. Refresh.');if(r.status===status)return json(projectPublic(r));
+  const result=await run(db,"UPDATE project_workspaces SET status=?,revision=revision+1,updated_at=? WHERE id=? AND user_id=? AND revision=?",status,now(),id,u.id,revision);
+  if((result.meta?.changes??result.changes??0)!==1)fail(409,'Project changed. Refresh.');
+  await audit(db,u.id,'project:'+status,id);return json(projectPublic(await ownedProject(db,u,id)));
+ }
+ if(action==='decision'&&method==='POST'){
+  const revision=projectRevision(body),decision=body.decision,note=str(body,'note',10,1000);
+  if(r.status!=='active'||r.revision!==revision)fail(409,'Save and reopen the current project before recording a decision.');
+  if(body.confirm!==true||!['hold','request_review','no_go'].includes(decision))fail(422,'Confirm an allowed customer screening decision. This is not procurement or engineering approval.');
+  const ts=now(),result=await run(db,"UPDATE project_workspaces SET decision=?,decision_note=?,decided_at=?,revision=revision+1,updated_at=? WHERE id=? AND user_id=? AND revision=? AND status='active'",decision,note,ts,ts,id,u.id,revision);
+  if((result.meta?.changes??result.changes??0)!==1)fail(409,'Project changed. Refresh.');
+  await audit(db,u.id,'project:decision-'+decision,id);return json(projectPublic(await ownedProject(db,u,id)));
+ }
+ if(action==='order'&&method==='POST'){
+  const revision=projectRevision(body);if(body.confirm!==true)fail(422,'Confirm the displayed limited project scope for a non-binding quotation.');
+  const existing=await one(db,"SELECT a.order_id,o.status,o.notes AS shared_scope FROM project_order_accounts a JOIN premium_orders o ON o.id=a.order_id WHERE a.project_id=? AND a.user_id=? AND a.project_revision=?",id,u.id,revision);
+  if(existing){if(body.shared_scope!==existing.shared_scope)fail(409,'A quotation already exists for this revision with a different scope.');return json(existing);}
+  if(r.status!=='active'||r.revision!==revision)fail(409,'Save and reopen the current project before requesting a quotation.');
+  let scope;try{scope=projectQuoteScope(JSON.parse(r.data_json),body.requested)}catch(e){fail(422,e.message)}
+  if(body.shared_scope!==scope)fail(422,'Review and confirm the exact current scope before submission.');
+  const oid=uid(),ts=now();
+  // The legacy physical SKU is a schema-compatible carrier, identical to the existing membership technique.
+  // A mandatory account-owned mapping determines the logical service SKU; it never grants report or monitoring entitlement.
+  const statements=[
+   db.prepare("INSERT INTO premium_orders(id,sku,buyer_email,buyer_name,company,notes,created_at,updated_at) SELECT ?,'FE-TM-30D',?,?,'',?,?,? WHERE EXISTS(SELECT 1 FROM project_workspaces WHERE id=? AND user_id=? AND revision=? AND status='active') AND NOT EXISTS(SELECT 1 FROM project_order_accounts WHERE project_id=? AND project_revision=?)").bind(oid,u.email.toLowerCase(),u.name,scope,ts,ts,id,u.id,revision,id,revision),
+   db.prepare("INSERT INTO project_order_accounts(order_id,project_id,user_id,project_revision,created_at) SELECT id,?,?,?,? FROM premium_orders WHERE id=? AND buyer_email=? AND created_at=?").bind(id,u.id,revision,ts,oid,u.email.toLowerCase(),ts),
+   db.prepare("INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM project_order_accounts WHERE order_id=?)").bind('audit-project-order-'+oid,u.id,'project:review-quote-requested',id,ts,oid)
+  ];
+  await db.batch(statements);
+  const order=await one(db,"SELECT a.order_id,o.status,o.notes AS shared_scope FROM project_order_accounts a JOIN premium_orders o ON o.id=a.order_id WHERE a.project_id=? AND a.user_id=? AND a.project_revision=?",id,u.id,revision);
+  if(!order)fail(409,'Project changed; reopen it before requesting a quotation.');if(order.shared_scope!==scope)fail(409,'A quotation already exists for this revision with a different scope.');return json(order,201);
+ }
+ fail(404,'Project operation not found.');
+}
+
 async function handle(req,env){const db=env.DB,url=new URL(req.url),p=url.pathname.replace(/^\/api/,'').replace(/\/$/,'')||'/',method=req.method;if(p==='/health'&&method==='GET'){try{await seed(db,env);const probe=await one(db,'SELECT 1 AS ready');if(probe?.ready!==1)fail(503,'Database unavailable.');}catch{fail(503,'Database unavailable.');}return json({ok:true,demo:demoMode(env),database:'D1'});}await seed(db,env);
  if(!['GET','HEAD','OPTIONS'].includes(method)){const origin=req.headers.get('origin'),site=req.headers.get('sec-fetch-site');if((origin&&origin!==url.origin)||site==='cross-site')fail(403,'Cross-origin request rejected.');}
  if(!demoMode(env)&&!['GET','HEAD','OPTIONS'].includes(method)){const window=Math.floor(Date.now()/60000),bucket=await digest((req.headers.get('cf-connecting-ip')||'shared')+':'+(['/newsletter','/survey','/marketplace-intakes','/report-requests','/premium/requests'].includes(p)?p:'mutation')+':'+window);await run(db,'INSERT INTO rate_limits VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1',bucket,window);const count=await one(db,'SELECT count FROM rate_limits WHERE bucket=?',bucket);if(count.count>(['/newsletter','/survey','/marketplace-intakes','/report-requests','/premium/requests'].includes(p)?10:60))fail(429,'Too many requests; wait a minute.');await run(db,'DELETE FROM rate_limits WHERE window<?',window-60);}
@@ -631,6 +731,7 @@ async function handle(req,env){const db=env.DB,url=new URL(req.url),p=url.pathna
  if(p==='/membership'||p.startsWith('/membership/'))return membershipApi(p,method,body,req,env);
  if(p.startsWith('/admin/operations'))return operationsApi(p,method,body,req,env);
  if(p.startsWith('/premium/')||p.startsWith('/admin/revenue'))return revenueApi(p,method,body,req,env);
+ if(p==='/projects'||p.startsWith('/projects/')||p==='/admin/project-orders'||p.startsWith('/admin/project-orders/'))return projectsApi(p,method,body,req,env);
  if(p.startsWith('/commercial/')||p==='/admin/commercial'||p.startsWith('/admin/commercial/'))return commercialApi(p,method,body,req,env);
  if(p==='/marketplace-reference-visibility'&&method==='GET'){const rows=await many(db,"SELECT meta FROM records WHERE kind='marketplace' AND status='published' AND demo=0 AND meta LIKE ?",'%reference_id%');const replaced=Array.from(new Set(rows.map(r=>{try{return JSON.parse(r.meta).reference_id}catch{return null}}).filter(validReferenceId)));return json({replaced});}
  
@@ -791,7 +892,7 @@ const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const publicRecordPath=(kind,id)=>'/'+kind+'/entry/'+encodeURIComponent(id)+'/';
 const safeExternal=v=>{try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
 const recordFields={reference:'Tender reference',deadline:'Submission deadline',verified_on:'Source checked on',latest_amendment:'Latest amendment reviewed',review_note:'Latest source review',submission_time:'Submission time',published:'Publication date',capacity:'Capacity',power:'Power',chemistry:'Chemistry',warranty:'Warranty',specs:'Specifications',author:'Author',access:'Access',materials:'Materials',service:'Service',licence:'Authorisation',services:'Services',pricing:'Pricing',enquiry_handling:'Enquiry handling'};
-const noIndexPath=p=>/^\/(admin|workspace|search|orders)(\/|$)/.test(p);
+const noIndexPath=p=>/^\/(admin|workspace|search|orders|project-intelligence)(\/|$)/.test(p);
 // Editorial publication time is the creation timestamp for source-verified records
 // created at publication. Never substitute the date of the underlying tender or
 // manufacture a new publication time just because an article has been updated.
