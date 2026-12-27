@@ -16,6 +16,7 @@ const info:Record<string,[string,string]>={
  about:['About Fluxera Energy','Fluxera Energy connects India’s battery storage, renewable energy and circular economy businesses through intelligence and B2B tools.'],
  privacy:['Privacy & Data Use','Learn how Fluxera Energy handles account, marketplace and enquiry information.'],
  search:['Search Energy Intelligence','Search tenders, articles, battery products, recycling and companies across Fluxera Energy.'],
+ 'project-intelligence':['Fluxera Project Intelligence Workspace','Private project requirements, engineering, procurement evidence, project reports and professional review orders.'],
  workspace:['Customer Workspace','Manage energy opportunities, requests for quotations and business submissions.'],
  solutions:['Energy Intelligence & Commercial Solutions','Explore BESS tender reports, tender monitoring, battery marketplace and preliminary energy storage sizing.'],
  'tender-monitor':['BESS Tender Monitoring Subscription India','Request a 30-day subscription to monitor source-linked BESS tender opportunities and deadlines.'],
@@ -32,5 +33,5 @@ const info:Record<string,[string,string]>={
  admin:['Administration','Fluxera Energy platform administration.']
 };
 export function generateStaticParams(){return Object.keys(info).map(section=>({section}));}
-export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{const {section}=await params;const [title,description]=info[section]||['Fluxera Energy','Energy intelligence and business connections.'];const canonical='/'+section+'/';const privatePage=['search','admin','workspace','orders'].includes(section);return {title,description,alternates:{canonical},robots:{index:!privatePage,follow:!privatePage},openGraph:{type:'website',title:title+' | Fluxera Energy',description,url:canonical,siteName:'Fluxera Energy',images:['/fluxera.jpeg']},twitter:{card:'summary',title,description,images:['/fluxera.jpeg']}}}
+export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{const {section}=await params;const [title,description]=info[section]||['Fluxera Energy','Energy intelligence and business connections.'];const canonical='/'+section+'/';const privatePage=['search','admin','workspace','orders','project-intelligence'].includes(section);return {title,description,alternates:{canonical},robots:{index:!privatePage,follow:!privatePage},openGraph:{type:'website',title:title+' | Fluxera Energy',description,url:canonical,siteName:'Fluxera Energy',images:['/fluxera.jpeg']},twitter:{card:'summary',title,description,images:['/fluxera.jpeg']}}}
 export default async function Section({params}:{params:Promise<{section:string}>}){const {section}=await params;return <Platform section={section}/>}
