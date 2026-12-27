@@ -383,3 +383,37 @@ body{background:var(--surface);font-size:16px;line-height:1.6}
   .discovery-footer{padding-top:35px}
 }
 @media(max-width:400px){.discovery-header .discovery-start.btn.primary{min-height:40px}.discovery-hero-image{aspect-ratio:2.25}}
+
+/* Project Intelligence Workspace — existing Fluxera white/blue brand system */
+.pi-hero{padding-block:34px!important}
+.pi-workspace{display:grid;gap:18px}
+.pi-welcome{max-width:860px;margin:0 auto;padding:32px}
+.pi-welcome-icon{display:grid;place-items:center;width:60px;height:60px;background:#e9f1fd;color:#1c54a7;border-radius:16px}
+.pi-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.pi-header h2,.pi-header p{margin:0}
+.pi-create{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px}
+.pi-create .field{min-width:220px;flex:1}
+.pi-layout{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:18px;align-items:start}
+.pi-sidebar{display:grid;gap:14px;min-width:0}
+.pi-sidebar .commercial-card{padding:14px}
+.pi-project-item,.pi-stages button{font:inherit;color:inherit;background:white;border:1px solid transparent;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:8px;cursor:pointer;width:100%;overflow-wrap:anywhere}
+.pi-project-item{display:grid;gap:3px;border-color:#e3eaf2}
+.pi-project-item small{color:#526578}
+.pi-project-item.pi-selected,.pi-stages button.pi-selected{background:#e9f1fd;border-color:#b6d0fb;color:#174f9e}
+.pi-stages{display:grid;gap:3px}
+.pi-stages button:focus-visible,.pi-project-item:focus-visible{outline:2px solid #2158b1;outline-offset:2px}
+.pi-main{min-width:0}
+.pi-panel{min-width:0}
+.pi-fields{border:0;min-width:0;padding:0;margin:0}
+.pi-fields .commercial-card{min-width:0}
+.pi-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.pi-metrics>div{display:grid;gap:5px;padding:14px;border:1px solid #e0e8f3;border-radius:10px;background:#f8fbff;min-width:0}
+.pi-metrics small{color:#43576e;font-size:.84rem}
+.pi-metrics strong{font-size:1.1rem;color:#15385f;overflow-wrap:anywhere}
+.pi-footer{display:flex;justify-content:space-between;gap:12px}
+.pi-panel details>summary{cursor:pointer;font-weight:600;margin-bottom:12px}
+.pi-panel .commercial-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.pi-project-head .commercial-head{align-items:flex-start;flex-wrap:wrap}
+.pi-fields:disabled{opacity:0.85}
+@media(max-width:850px){.pi-layout{grid-template-columns:minmax(0,1fr)}.pi-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-project-item{min-height:52px}}
+@media(max-width:500px){.pi-create{width:100%}.pi-create .field{min-width:0;width:100%;flex-basis:100%}.pi-create .btn{width:100%}.pi-stages{gap:3px}.pi-stages button{padding:9px;font-size:.9rem}.pi-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pi-welcome{padding:22px}}
