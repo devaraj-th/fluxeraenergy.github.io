@@ -49,9 +49,13 @@ assert.equal((await call(publishPath,'POST',{...listing,review_confirmed:false},
 assert.equal((await call('/admin/marketplace-intakes/'+buy.id+'/publish','POST',listing,owner))[0],422);
 assert.equal((await call(publishPath,'POST',{...listing,summary:'Call '+seller.phone+' for more context'},owner))[0],422);
 assert.equal((await call('/catalog/marketplace'))[1].items.length,0);
-const [publishedStatus,publication]=await call(publishPath,'POST',listing,owner);
+assert.equal((await call(publishPath,'POST',{...listing,image_url:'https://example.test/product.png'},owner))[0],422);
+assert.equal((await call(publishPath,'POST',{...listing,image_url:'http://example.test/product.png',image_permission:true},owner))[0],422);
+assert.equal((await call(publishPath,'POST',{...listing,image_url:'https://user:pass@example.test/product.png',image_permission:true},owner))[0],422);
+const [publishedStatus,publication]=await call(publishPath,'POST',{...listing,image_url:'https://example.test/product.png',image_permission:true},owner);
 assert.equal(publishedStatus,201);assert.equal(publication.status,'published');assert.equal(publication.already_exists,false);
 const saved=(await call('/catalog/marketplace/'+publication.id))[1];
+assert.equal(saved.meta.image_url,'https://example.test/product.png');
 assert.equal(saved.title,listing.title);assert.equal(saved.verified,false);assert.equal(saved.demo,false);assert.equal(saved.meta.pricing,'Request a quotation');
 assert.equal(saved.meta.enquiry_handling,'Enquiries reviewed by Fluxera');assert(!JSON.stringify(saved).includes(seller.phone));assert(!JSON.stringify(saved).includes(seller.details));assert(!Object.hasOwn(saved,'email'));
 const publishedRow=(await call('/admin/marketplace-intakes?status=closed','GET',null,owner))[1].items.find(x=>x.id===seller.id);

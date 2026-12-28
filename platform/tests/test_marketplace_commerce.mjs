@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {estimateMonthlyPayment,validIndianPin,buyerEnquiryUrl,enquiryPreferences,toggleComparison,comparisonLabel} from '../data/marketplace-commerce.mjs';
+const p=estimateMonthlyPayment(100000,20000,12,24);
+assert(Math.abs(p.monthly-3765.8778)<.01);
+assert(Math.abs(p.total-p.monthly*24-20000)<.001);
+assert(Math.abs(p.interest-(p.total-100000))<.001);
+assert.deepEqual(estimateMonthlyPayment(12000,0,0,12),{monthly:1000,interest:0,total:12000,principal:12000});
+assert.equal(estimateMonthlyPayment(12000,12000,18,12).monthly,0);
+for(const a of [[0,0,12,12],[12000,-1,12,12],[12000,13000,12,12],[12000,0,-1,12],[12000,0,61,12],[12000,0,12,0],[12000,0,12,12.5],[NaN,0,12,12]])assert.equal(estimateMonthlyPayment(...a),null);
+assert(validIndianPin('572101'));for(const pin of ['000000','12','57210a','5721012',null])assert(!validIndianPin(pin));
+const url=new URL(buyerEnquiryUrl('FE-SKU-001','Product & battery','source','572101',true),'https://fluxeraenergy.com');
+assert.equal(url.searchParams.get('reference'),'FE-SKU-001');assert.equal(url.searchParams.get('product'),'Product & battery');assert.equal(url.hash,'#marketplace-onboarding');
+assert.equal(enquiryPreferences(url.search).delivery,'PIN 572101');assert.match(enquiryPreferences(url.search).finance,/financing/);
+assert.equal(enquiryPreferences('?pin=123&finance=false').delivery,'');
+assert.equal(new URL(buyerEnquiryUrl('abc','Supplier','published','0'),'https://fluxeraenergy.com').searchParams.get('listing'),'abc');
+let picked=[];for(const id of ['a','b','c','d'])picked=toggleComparison(picked,{id});
+assert.deepEqual(picked.map(p=>p.id),['a','b','c']);picked=toggleComparison(picked,{id:'b'});assert.deepEqual(picked.map(p=>p.id),['a','c']);
+assert.equal(comparisonLabel('Nominal voltage'),comparisonLabel('Listed voltage'));assert.notEqual(comparisonLabel('Nominal voltage'),comparisonLabel('Max voltage'));
+const media=JSON.parse(fs.readFileSync(new URL('../data/product-media.json',import.meta.url)));
+const products=JSON.parse(fs.readFileSync(new URL('../data/reference-products.json',import.meta.url)));
+assert.equal(Object.keys(media).length,55);
+const local=new Set();for(const [id,m] of Object.entries(media)){assert(products.some(p=>p.id===id));assert(m.label&&m.kind);assert.equal(new URL(m.sourcePage).protocol,'https:');assert.equal(new URL(m.imageUrl).protocol,'https:');if(m.asset.startsWith('/catalogue-media/')){assert(fs.statSync(new URL('../public'+m.asset,import.meta.url)).size>1000);local.add(m.asset)}else assert.equal(new URL(m.asset).protocol,'https:');}
+assert.equal(local.size,32);
+console.log('Marketplace commerce: formula, zero rate, boundaries, PIN, RFQ prefill, cross-filter comparison selection, source provenance and 32 local thumbnails verified.');

@@ -1,0 +1,387 @@
+{
+  "FE-SKU-001": {
+    "asset": "/catalogue-media/fe-sku-001.png",
+    "sourcePage": "https://nogibattery.com/products/dmegc-grade-a-brand-new-baterias-21700-37v-4500mah-45ah-21700-battery-cells-inr21700-45e",
+    "imageUrl": "https://ueeshop.ly200-cdn.com/u_file/UPAW/UPAW519/2406/products/26/be799f1984.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-002": {
+    "asset": "/catalogue-media/fe-sku-002.png",
+    "sourcePage": "https://quartzcomponents.com/products/highstar-3-2v-100ah-lifepo4-prismatic-battery-cell-1",
+    "imageUrl": "https://quartzcomponents.com/cdn/shop/files/Highstar_3.2V_100Ah_LiFePO4_Prismatic_Battery_Cell_2.jpg?v=1781863925",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-003": {
+    "asset": "/catalogue-media/fe-sku-003.png",
+    "sourcePage": "https://www.evemall.eu/goods/LF105",
+    "imageUrl": "https://evemallglobal.oss-eu-central-1.aliyuncs.com/dev/2024/07/16/f1b9a58b-b233-4adf-93a8-c56ec2ee9bf0.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-004": {
+    "asset": "/catalogue-media/fe-sku-004.png",
+    "sourcePage": "https://www.lifepo.shop/product-page/eve-lf280k-lifepo4-zelle",
+    "imageUrl": "https://static.wixstatic.com/media/16397b_e222dccc4b20455d8953899712bd1bbd~mv2.jpg/v1/fill/w_800%2Ch_800%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/16397b_e222dccc4b20455d8953899712bd1bbd~mv2.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-005": {
+    "asset": "/catalogue-media/fe-sku-005.png",
+    "sourcePage": "https://www.energy-x.org/lifepo4-cell/ifp54173205-lithium-230ah-lifepo4-cells.html",
+    "imageUrl": "https://www.energy-x.org/static/upload/image/20250418/1744958859859879.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-006": {
+    "asset": "/catalogue-media/fe-sku-006.png",
+    "sourcePage": "https://www.xihobattery.com/products/xiho-32v-eve-32v-150ah-prismatic-lifepo4-battery-cells-lfp-lithium-ion-prismatic-cell-electric-vehicle-lithium-ion-batteries-home-energy-storage",
+    "imageUrl": "https://ueeshop.ly200-cdn.com/u_file/UPAX/UPAX638/2407/products/01/46f0d98f91.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-007": {
+    "asset": "https://greennextbattery.com/shop/wp-content/uploads/2026/10/greennext-escooty-48v-prime.jpg",
+    "sourcePage": "https://greennextbattery.com/shop/product/greennext-48v-24ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "imageUrl": "https://greennextbattery.com/shop/wp-content/uploads/2026/10/greennext-escooty-48v-prime.jpg",
+    "kind": "illustration",
+    "label": "Manufacturer voltage-range illustration"
+  },
+  "FE-SKU-008": {
+    "asset": "https://greennextbattery.com/escooty-60v-30ah-prime.png",
+    "sourcePage": "https://greennextbattery.com/shop/product/greennext-60v-30ah-e-scooty-nmc-battery-prime-series/",
+    "imageUrl": "https://greennextbattery.com/escooty-60v-30ah-prime.png",
+    "kind": "illustration",
+    "label": "Manufacturer voltage-range illustration"
+  },
+  "FE-SKU-009": {
+    "asset": "https://greennextbattery.com/shop/wp-content/uploads/2026/10/greennext-escooty-72v-prime-600x600.jpg",
+    "sourcePage": "https://greennextbattery.com/shop/product/greennext-72v-30ah-e-scooty-nmc-battery-prime-series-21-year-warranty/",
+    "imageUrl": "https://greennextbattery.com/shop/wp-content/uploads/2026/10/greennext-escooty-72v-prime-600x600.jpg",
+    "kind": "illustration",
+    "label": "Manufacturer voltage-range illustration"
+  },
+  "FE-SKU-010": {
+    "asset": "https://opusbattery.com/wp-content/uploads/2026/12/opus-48v24-lfp-1-main-900x900.jpg",
+    "sourcePage": "https://opusbattery.com/product/48v-24ah-lfp-lithium-battery-for-non-rto-e-scooter/",
+    "imageUrl": "https://opusbattery.com/wp-content/uploads/2026/12/opus-48v24-lfp-1-main-900x900.jpg",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-011": {
+    "asset": "https://opusbattery.com/wp-content/uploads/2026/12/opus-60v30-lfp-1-main-v2-768x768.jpg",
+    "sourcePage": "https://opusbattery.com/product/60v-30ah-lfp-lithium-battery-3-year-warranty/",
+    "imageUrl": "https://opusbattery.com/wp-content/uploads/2026/12/opus-60v30-lfp-1-main-v2-768x768.jpg",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-012": {
+    "asset": "https://opusbattery.com/wp-content/uploads/2026/12/opus-72v32-nmc-1-main.jpg",
+    "sourcePage": "https://opusbattery.com/product/72v-32ah-nmc-lithium-battery-for-okinawa-3-year-warranty/",
+    "imageUrl": "https://opusbattery.com/wp-content/uploads/2026/12/opus-72v32-nmc-1-main.jpg",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-013": {
+    "asset": "https://invertekenergy.com/wp-content/uploads/2026/05/1500-1-700x700.webp",
+    "sourcePage": "https://invertekenergy.com/product/liups1500-12v/",
+    "imageUrl": "https://invertekenergy.com/wp-content/uploads/2026/05/1500-1-700x700.webp",
+    "kind": "illustration",
+    "label": "Manufacturer listing image"
+  },
+  "FE-SKU-014": {
+    "asset": "https://backend.powerera.in/media/products/670c08c6a9df4be992b940ac01953e4d-1200.webp",
+    "sourcePage": "https://powerera.in/p/microtek-luxe-inverter-1400-with-128v-100ah-lithium-battery",
+    "imageUrl": "https://backend.powerera.in/media/products/670c08c6a9df4be992b940ac01953e4d-1200.webp",
+    "kind": "illustration",
+    "label": "Retailer listing image"
+  },
+  "FE-SKU-015": {
+    "asset": "https://www.avivasmartsolutions.com/cdn/shop/files/Copilot_20260812_162218.png?v=1787204134&width=900",
+    "sourcePage": "https://www.avivasmartsolutions.com/products/aviva-1000va-lithium-ac-ups-power-wall-am1000va-with-12v90ah-lfp-battery",
+    "imageUrl": "https://www.avivasmartsolutions.com/cdn/shop/files/Copilot_20260812_162218.png?v=1787204134&width=900",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-016": {
+    "asset": "/catalogue-media/fe-sku-016.png",
+    "sourcePage": "https://www.loomsolar.com/products/caml-10012-low-voltage-lithium-battery",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/Caml_10012_Features_Image_1024x.png?v=1746077178",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-017": {
+    "asset": "/catalogue-media/fe-sku-017.png",
+    "sourcePage": "https://www.loomsolar.com/products/caml-10025-wall-mount-lv-lithium-battery",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/CAML_10025_battery_Features_500x_fffdfd60-191f-4a09-ac0e-28f001b83aee_500x.webp?v=1746164308",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-018": {
+    "asset": "/catalogue-media/fe-sku-018.png",
+    "sourcePage": "https://www.opusbattery.com/",
+    "imageUrl": "https://www.opusbattery.com/cdn/shop/files/48V26AhLithiumIonBatteryforAmpereZeal.jpg?v=1769506466&width=1200",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-019": {
+    "asset": "/catalogue-media/fe-sku-019.png",
+    "sourcePage": "https://www.loomsolar.com/products/caml-51-2-v-100-ah-5-12-kwh-rack-mount-terminal-block-lithium-battery",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/CAML_10051_RM_Front_Image_800x.webp?v=1747903603",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-020": {
+    "asset": "https://shop.loomsolar.com/cdn/shop/files/CAML_16.1_kWh_Lithium_Battery_-_Loom_Solar_500x.webp?v=1798109667",
+    "sourcePage": "https://shop.loomsolar.com/collections/storage-battery/products/16-kwh-lithium-battery-51v-314ah",
+    "imageUrl": "https://shop.loomsolar.com/cdn/shop/files/CAML_16.1_kWh_Lithium_Battery_-_Loom_Solar_500x.webp?v=1798109667",
+    "kind": "illustration",
+    "label": "Manufacturer listing image"
+  },
+  "FE-SKU-021": {
+    "asset": "/catalogue-media/fe-sku-021.png",
+    "sourcePage": "https://www.loomsolar.com/products/caml-50-ah-51-2-v-high-voltage-lithium-battery",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/caml50ah-sthv-backside_500x.png?v=1753416852",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-022": {
+    "asset": "https://shop.loomsolar.com/cdn/shop/files/CAMLHighVoltage.jpg?v=1796227317",
+    "sourcePage": "https://shop.loomsolar.com/collections/storage-battery/products/caml-50kwh-high-voltage-rack-mounted-energy-storage-system",
+    "imageUrl": "https://shop.loomsolar.com/cdn/shop/files/CAMLHighVoltage.jpg?v=1796227317",
+    "kind": "illustration",
+    "label": "Manufacturer listing image"
+  },
+  "FE-SKU-023": {
+    "asset": "/catalogue-media/fe-sku-023.png",
+    "sourcePage": "https://www.loomsolar.com/products/caml-125kw_261kwh-2h-liquid-cooled-battery-energy-storage-system",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/Caml_container_white_bg.webp?v=1769170748",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-024": {
+    "asset": "/catalogue-media/fe-sku-024.jpg",
+    "sourcePage": "https://www.loomsolar.com/products/caml-5-mwh-liquid-cooled-containerized-battery-energy-storage-system-bess",
+    "imageUrl": "https://www.loomsolar.com/cdn/shop/files/CAML5MWhBESS-2_1024x.png?v=1782107377",
+    "kind": "illustration",
+    "label": "Manufacturer listing illustration"
+  },
+  "FE-SKU-025": {
+    "asset": "/catalogue-media/fe-sku-025.png",
+    "sourcePage": "https://www.electronicscomp.com/daly-lifepo4-16s-48v-30a-battery-management-system",
+    "imageUrl": "https://www.electronicscomp.com/image/cache/catalog/daly-lifepo4-16s-48v-30a-battery-management-system-1-800x800.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-026": {
+    "asset": "/catalogue-media/fe-sku-026.jpg",
+    "sourcePage": "https://manuals.plus/ae/1005007908506691",
+    "imageUrl": "https://manuals.plus/ae/1005007908506691/images/Sc1a9bc1f472c406c91f4f44263286a78Z.jpg",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-028": {
+    "asset": "/catalogue-media/fe-sku-028.png",
+    "sourcePage": "https://dankhuesolar.com/inverter-hybrid-deye-sun-5k-sg04lp1-eu",
+    "imageUrl": "https://bizweb.dktcdn.net/100/506/403/products/inverter-hybrid-deye-sun-5k-sg04lp1-eu.png?v=1709175873650",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-029": {
+    "asset": "/catalogue-media/fe-sku-029.png",
+    "sourcePage": "https://www.industrybuying.com/industrial-automation-2325/energy-meter-18793",
+    "imageUrl": "https://static1.industrybuying.com/products/testing-and-measuring-instruments/process-monitoring/multi-function-meter/TES.MUL.36042951_1668227530058.webp",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-030": {
+    "asset": "/catalogue-media/fe-sku-029.png",
+    "sourcePage": "https://www.industrybuying.com/industrial-automation-2325/energy-meter-18793",
+    "imageUrl": "https://static1.industrybuying.com/products/testing-and-measuring-instruments/process-monitoring/multi-function-meter/TES.MUL.36042951_1668227530058.webp",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-031": {
+    "asset": "https://www.greensodiumwerks.com/files/Batt.jpg",
+    "sourcePage": "https://www.greensodiumwerks.com/",
+    "imageUrl": "https://www.greensodiumwerks.com/files/Batt.jpg",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-032": {
+    "asset": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "sourcePage": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-033": {
+    "asset": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "sourcePage": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-034": {
+    "asset": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "sourcePage": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-035": {
+    "asset": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "sourcePage": "https://www.jadexenergy.com/products-sodium-prismatic.php",
+    "imageUrl": "https://www.jadexenergy.com/assets/Sodium_Prismatic.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-036": {
+    "asset": "https://www.jadexenergy.com/assets/hero_1.png",
+    "sourcePage": "https://www.jadexenergy.com/products-passenger.php",
+    "imageUrl": "https://www.jadexenergy.com/assets/hero_1.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-037": {
+    "asset": "/catalogue-media/fe-sku-037.png",
+    "sourcePage": "https://www.deltaww.com/zh-TW/products/Energy-Storage-Systems/PCS100HV",
+    "imageUrl": "https://filecenter.deltaww.com/Products/images/18/Products-202411251449208414.png",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-038": {
+    "asset": "/catalogue-media/fe-sku-037.png",
+    "sourcePage": "https://www.deltaww.com/zh-TW/products/Energy-Storage-Systems/PCS100HV",
+    "imageUrl": "https://filecenter.deltaww.com/Products/images/18/Products-202411251449208414.png",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-039": {
+    "asset": "/catalogue-media/fe-sku-039.png",
+    "sourcePage": "https://www.deltaww.com/en-US/products/Energy-Storage-Systems/PCS1500",
+    "imageUrl": "https://filecenter.deltaww.com/products/images/2401/202401261202539848001.png",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-040": {
+    "asset": "/catalogue-media/fe-sku-040.png",
+    "sourcePage": "https://www.delta-china.com.cn/zh-CN/products/Energy-Storage-Systems/13227",
+    "imageUrl": "https://filecenter-bj.delta-china.com.cn/products/Images/2208/202208191648386626001.JPG?w=700",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-041": {
+    "asset": "/catalogue-media/fe-sku-041.png",
+    "sourcePage": "https://landing.deltaww.com/zh-TW/products/Energy-Storage-Systems/PCS3000",
+    "imageUrl": "https://filecenter.deltaww.com/Products/images/18/Products-202411251443336012.png",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-042": {
+    "asset": "https://nuvationenergy.com/wp-content/uploads/2026/10/G5-HV-BMS-Horizontal_1500x511-300x102.webp",
+    "sourcePage": "https://nuvationenergy.com/battery-management-systems/g5-high-voltage-bms/",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2026/10/G5-HV-BMS-Horizontal_1500x511-300x102.webp",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-043": {
+    "asset": "https://nuvationenergy.com/wp-content/uploads/2026/10/NUVG5_G5Plus-300x84.webp",
+    "sourcePage": "https://nuvationenergy.com/battery-management-systems/g5-plus-high-voltage-bms/",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2026/10/NUVG5_G5Plus-300x84.webp",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-044": {
+    "asset": "https://nuvationenergy.com/wp-content/uploads/2023/05/G4-HV-BMS-Solution-800x432-1-300x162.webp",
+    "sourcePage": "https://nuvationenergy.com/battery-management-systems/g4-high-voltage-bms/",
+    "imageUrl": "https://nuvationenergy.com/wp-content/uploads/2023/05/G4-HV-BMS-Solution-800x432-1-300x162.webp",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-046": {
+    "asset": "/catalogue-media/fe-sku-046.png",
+    "sourcePage": "https://www.deltathailand.com/en/products/Infrastructure/Energy/ESS/EMS/SGDC-D45",
+    "imageUrl": "https://www.deltathailand.com/imgadmins/products/model_photo/20210819142555.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-047": {
+    "asset": "/catalogue-media/fe-sku-047.png",
+    "sourcePage": "https://www.deltaww.com/en-US/products/DeltaGrid/DeltaGrid-EM",
+    "imageUrl": "https://filecenter.deltaww.com/products/images/2405/202405151505259446001.jpg",
+    "kind": "software",
+    "label": "Manufacturer software screenshot"
+  },
+  "FE-SKU-051": {
+    "asset": "/catalogue-media/fe-sku-051.png",
+    "sourcePage": "https://www.plc-city.com/shop/it/siemens-building/siemens-s54333-f17-a1-nfs.html",
+    "imageUrl": "https://www.plc-city.com/shop/423310-thickbox_default/siemens-s54333-f17-a1-nfs.jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-052": {
+    "asset": "/catalogue-media/fe-sku-052.png",
+    "sourcePage": "https://www.hunters-wholesalers.co.uk/product/vep-a00-1p-vesda-e-vep-with-aspirating-smoke-detector-with-led-1-pipe?language=en-gb",
+    "imageUrl": "https://www.hunters-wholesalers.co.uk/image/cache/catalog/product/VEP-A00-1P-500x500.jpg",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-053": {
+    "asset": "/catalogue-media/fe-sku-053.png",
+    "sourcePage": "https://xtralis.com/product/219/li-ion-tamer-gen-3-lithium-ion-battery-off-gas-detection-system",
+    "imageUrl": "https://xtralis.com/images/products/uploaded/1206/Li-ion%20Tamer%20GEN%203.png",
+    "kind": "model",
+    "label": "Source-linked model image"
+  },
+  "FE-SKU-054": {
+    "asset": "/catalogue-media/fe-sku-054.png",
+    "sourcePage": "https://www.hitachienergy.com/news-and-events/features/2024/10/resibloc-50-years-of-pioneering-dry-type-transformer-technology",
+    "imageUrl": "https://dynamic-assets.hitachienergy.com/is/image/hitachiabbpowergrids/Hitachi_IG_Resibloc_edited_v4-1",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-055": {
+    "asset": "https://www07.abb.com/images/librariesprovider19/default-album/safeplus-xt-12kv-630a-resize.png",
+    "sourcePage": "https://new.abb.com/indian-subcontinent/abb-electrification-india/gas-insulated-ring-main-unit-safeplus-xt",
+    "imageUrl": "https://www07.abb.com/images/librariesprovider19/default-album/safeplus-xt-12kv-630a-resize.png",
+    "kind": "family",
+    "label": "Manufacturer product family image; variant appearance may vary"
+  },
+  "FE-SKU-056": {
+    "asset": "/catalogue-media/fe-sku-056.png",
+    "sourcePage": "https://ttcelectric.com/copy-of-tu-dien-trung-the-rm6",
+    "imageUrl": "https://bizweb.dktcdn.net/100/441/757/products/rm6compact-1500x1500-f40f647d-f535-45fa-ad12-2c26c23b7b7e.jpg?v=1637841092700",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-057": {
+    "asset": "/catalogue-media/fe-sku-057.png",
+    "sourcePage": "https://www.techmonitor.hu/termek-megoldas/nagyot-lepett-elore-a-siemens-az-sf6-mentes-kornyezetert-20241029",
+    "imageUrl": "https://static.techmonitor.hu/hirek/nagyot-lepett-elore-a-siemens-az-sf6-mentes-kornyezetert-20241029/bluegis-ckw-5_large.jpg",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-058": {
+    "asset": "/catalogue-media/fe-sku-058.png",
+    "sourcePage": "https://us.mersen.com/en/products/abat-fuses-ees/abat-fuses-battery-rack-protection",
+    "imageUrl": "https://us.mersen.com/sites/default/files/styles/article/public/files_imported_ep/PHP-ABAT15AA-ABAT15AD_1500VDCMAX_100-500A_mersen.png.webp?itok=ep2M3QJU",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-059": {
+    "asset": "/catalogue-media/fe-sku-059.png",
+    "sourcePage": "https://www.te.com/en/product-CAT-P23-E350.html",
+    "imageUrl": "https://www.te.com/content/dam/te-com/catalog/part/020/715/681/2071568-1-t1.jpg/jcr%3Acontent/renditions/product-high-res.png",
+    "kind": "family",
+    "label": "Product family / variant illustration"
+  },
+  "FE-SKU-060": {
+    "asset": "/catalogue-media/fe-sku-060.png",
+    "sourcePage": "https://www.phoenixcontact.com/en-lt/products/connector-bpc-120-c-25-og-1571083",
+    "imageUrl": "https://caas.phoenixcontact.com/caas/v1/stable/media/746332/full/b1500?format=jpg",
+    "kind": "model",
+    "label": "Source-linked model image"
+  }
+}

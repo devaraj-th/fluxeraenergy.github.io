@@ -42,3 +42,7 @@ for(const route of ['/business/','/home-energy/','/intelligence/']){
 }
 for(const route of ['/tenders/','/news/','/research/','/marketplace/','/recycling/','/companies/','/about/','/privacy/','/search/','/workspace/','/solutions/','/tender-monitor/','/bess-calculator/','/tools/','/bess-financial-calculator/','/battery-life-cycle/','/tender-eligibility/','/prebid-review/','/bid-evaluation/','/battery-pack-calculator/','/recycling-value-calculator/','/orders/','/admin/','/membership/','/resources/','/decision-center/','/project-intelligence/'])assert.equal((await request(route)).status,200,route);
 console.log('Discovery redesign: six primary routes, both audience journeys, no homepage email delivery claim, 26 previous routes and new canonical metadata passed.');
+const media=JSON.parse(fs.readFileSync('data/product-media.json','utf8'));
+const localPhotos=[...new Set(Object.values(media).filter(x=>x.asset.startsWith('/catalogue-media/')).map(x=>x.asset))];
+for(const p of localPhotos){const r=await request(p);assert.equal(r.status,200,p);assert.match(r.headers.get('content-type'),/^image\//,p);assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync('public'+p),p);}
+console.log('Marketplace media: '+localPhotos.length+' distinct local model/family assets served and byte-verified.');

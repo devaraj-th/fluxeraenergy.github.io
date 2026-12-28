@@ -50,7 +50,7 @@ assert.equal(mergeCatalogue(reference,[independent],reference,'','title').map(x=
 
 assert.equal((await call('/admin/records/'+created.id,'PATCH',{status:'draft',verified:false},owner))[0],200);
 assert.deepEqual((await call('/marketplace-reference-visibility'))[1].replaced,[]);
-const request={id:crypto.randomUUID(),intent:'buy',name:'Fictional QA buyer',company:'',city:'Test City',product:reference[0].title,details:'Need delivery to Test City.',catalogue_id:reference[0].id,quantity:'5 cells',email:'buyer@example.test',phone:'',consent:true};
+const request={id:crypto.randomUUID(),intent:'buy',name:'Fictional QA buyer',company:'',city:'Test City',product:reference[0].title,details:'Delivery preference: PIN 572101\nPlease confirm financing / EMI eligibility, tenure, annual interest, down payment and all fees.',catalogue_id:reference[0].id,quantity:'5 cells',email:'buyer@example.test',phone:'',consent:true};
 assert.equal((await call('/marketplace-intakes','POST',{...request,catalogue_id:'FE-MP-001'}))[0],422);
 assert.equal((await call('/marketplace-intakes','POST',{...request,quantity:''}))[0],422);
 assert.equal((await call('/marketplace-intakes','POST',{...request,product:'Wrong product from browser'}))[0],201);
@@ -62,6 +62,6 @@ assert.equal(publishedGroup({...independent,category:'BESS fire detection'},refe
 assert.equal(publishedGroup({...independent,category:'Industrial PCS'},reference),'Industrial PCS');
 const queue=(await call('/admin/marketplace-intakes','GET',null,owner))[1].items;
 assert(queue.some(r=>r.product===quoteModel.title&&r.details.includes(quoteModel.id)&&r.details.includes('Price on request')&&r.details.includes(quoteModel.sourceUrl)&&!r.details.includes('INR null')&&r.details.includes('2 units')));
-assert(queue.some(r=>r.product===reference[0].title&&r.details.includes(reference[0].id)&&r.details.includes('5 cells')&&r.details.includes(reference[0].priceUrl)&&r.details.includes('Not a confirmed quote or stock')&&!r.requested_listing_id));
+assert(queue.some(r=>r.product===reference[0].title&&r.details.includes(reference[0].id)&&r.details.includes('5 cells')&&r.details.includes('PIN 572101')&&r.details.includes('financing / EMI eligibility')&&r.details.includes(reference[0].priceUrl)&&r.details.includes('Not a confirmed quote or stock')&&!r.requested_listing_id));
 assert.equal((await call('/catalog/marketplace'))[1].items.length,0);
 console.log('Reference catalogue validated: 60 unique source-linked products: 30 with INR evidence, 30 quotation-only, 13 groups, server-bound model and quantity, real-listing replacement and restoration, owner authorization, guest buying enquiry, no fake production records.');
