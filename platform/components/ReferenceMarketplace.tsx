@@ -46,9 +46,9 @@ function ReferenceDialog({title,onClose,children}:{title:string;onClose:()=>void
 function ProductImage({entry,large=false}:{entry:Entry;large?:boolean}){
  const p=entry.product,m=entry.kind==='source'?media[entry.id]:undefined;
  const original=entry.kind==='published'&&entry.product.meta.image_url?.startsWith('https://')?entry.product.meta.image_url:m?.asset;
- const [failed,setFailed]=useState(false),[loaded,setLoaded]=useState(false);useEffect(()=>{setFailed(false);setLoaded(false)},[entry.id,original]);
+ const [failed,setFailed]=useState(false);useEffect(()=>setFailed(false),[entry.id,original]);
  const name=entry.kind==='source'?entry.product.brand:entry.product.organisation;
- if(original&&!failed)return <div className={'market-product-visual '+(large?'large':'')}><img src={original} alt={entry.title+' — '+(m?.label||'supplier-provided listing photo')} loading={large?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onLoad={()=>setLoaded(true)} onError={()=>setFailed(true)}/>{!loaded&&<span className="market-photo-loading">Loading product image…</span>}<span className="market-media-caption">{m?.label||'Supplier-provided listing image'}</span></div>;
+ if(original&&!failed)return <div className={'market-product-visual '+(large?'large':'')}><img src={original} alt={entry.title+' — '+(m?.label||'supplier-provided listing photo')} loading={large?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(true)}/><span className="market-media-caption">{m?.label||'Supplier-provided listing image'}</span></div>;
  const Icon=entry.group==='EV battery packs'?CarFront:entry.group==='BESS & stationary storage'?Box:entry.group.includes('BMS')||entry.group.includes('PCS')||entry.group.includes('control')||entry.group.includes('switchgear')?PlugZap:Battery;
  return <div className={'market-product-visual market-photo-pending '+(large?'large':'')} aria-label={entry.title+' — exact product photo unavailable'}><Icon size={58} strokeWidth={1.2} aria-hidden="true"/><strong>{name}</strong><span><CameraOff size={13}/> Exact product photo pending</span></div>;
 }
