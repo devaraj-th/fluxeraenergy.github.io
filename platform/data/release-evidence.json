@@ -1,6 +1,6 @@
 {
   "scope": "isolated automated fixtures only; not production or customer validation",
-  "generatedAt": "2026-12-28T05:44:48.636Z",
+  "generatedAt": "2026-12-29T11:50:59.326Z",
   "suiteResults": {
     "check": "pass",
     "python": "pass",
@@ -25,6 +25,7 @@
     "test_report_requests.mjs": "pass",
     "test_revenue_sprint.mjs": "pass",
     "test_seo_search.mjs": "pass",
+    "test_supplier_directory.mjs": "pass",
     "test_tender_review.mjs": "pass",
     "test_worker.mjs": "pass",
     "all": "pass"

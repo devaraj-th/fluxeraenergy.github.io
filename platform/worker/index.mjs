@@ -2,6 +2,8 @@
 import demoRecords from '../data/demo.json' with {type:'json'};
 import launchRecords from '../data/launch.json' with {type:'json'};
 import membershipPlans from '../data/membership.json' with {type:'json'};
+import {buildSupplierDirectory,referenceProductPath} from '../data/supplier-directory.mjs';
+import sourceProductMedia from '../data/product-media.json' with {type:'json'};
 import sourcedProducts from '../data/reference-products.json' with {type:'json'};
 import {validateProjectDraft,projectQuoteScope} from '../data/project-schema.mjs';
 const KINDS=['tenders','news','research','marketplace','recycling','companies'];
@@ -344,7 +346,7 @@ async function commercialApi(p,method,body,req,env){
 const bundledReportAssets={};
 const premiumCatalog={
  'FE-TI-2026-001':{title:'SECI BESS supplier empanelment',filename:'Fluxera_SECI_BESS_Supplier_Empanelment_Intelligence_2026-12-26_v2.1.pdf'},
- 'FE-TI-2026-002':{title:'NGEL BESS EPC Tranche I',filename:'Fluxera_NGEL_BESS_Tranche_I_Public_Source_Intelligence_2026-12-26_v2.1.pdf'},
+ 'FE-TI-2026-002':{title:'NGEL BESS EPC Tranche I',filename:'Fluxera_NGEL_BESS_Tranche_I_Public_Source_Intelligence_2026-12-29_v2.2.pdf'},
  'FE-TM-30D':{title:'Tender intelligence · 30-day monitoring access'},
  'FE-PI-REVIEW':{title:'Fluxera professional project review'},
  ...Object.fromEntries(membershipPlans.flatMap(p=>['monthly','annual'].map(b=>[memberSku(p.id,b),{title:p.name+' membership · '+b}])))
@@ -354,7 +356,7 @@ const orderInsert=(db,id,sku,name,company,contact,notes)=>db.prepare("INSERT INT
 const today=()=>now().slice(0,10);
 const safePayLink=s=>{if(!s)return '';try{const u=new URL(s);if(u.protocol==='https:'&&!u.username&&!u.password&&['rzp.io','razorpay.com','pay.razorpay.com','www.razorpay.com'].includes(u.hostname)&&!u.port)return u.href}catch{}fail(422,'Use a valid hosted Razorpay payment link or leave blank for an offline arrangement.');};
 const orderForBuyer=async(db,req,env,id)=>{const u=await current(db,req,env);const o=await one(db,'SELECT p.* FROM premium_orders p WHERE p.id=? AND p.buyer_email=? AND '+membershipOrderOwnerSQL,id,u.email.toLowerCase(),u.id,u.id);if(!o)fail(404,'Order not found.');return [await logicalOrder(db,o,env),u]};
-const assetKey=sku=>'premium/'+sku+'/'+'2026-12-26-v2.1.pdf';
+const assetKey=sku=>'premium/'+sku+'/'+(sku==='FE-TI-2026-002'?'2026-12-29-v2.2.pdf':'2026-12-26-v2.1.pdf');
 async function assetAvailable(env,sku){
  if(env.REPORTS){if(await env.REPORTS.head(assetKey(sku)))return true;if(bundledReportAssets[sku]){await env.REPORTS.put(assetKey(sku),Uint8Array.from(atob(bundledReportAssets[sku]),c=>c.charCodeAt(0)),{httpMetadata:{contentType:'application/pdf'}});return true}}
  return !!bundledReportAssets[sku];
@@ -733,7 +735,8 @@ async function handle(req,env){const db=env.DB,url=new URL(req.url),p=url.pathna
  if(p.startsWith('/premium/')||p.startsWith('/admin/revenue'))return revenueApi(p,method,body,req,env);
  if(p==='/projects'||p.startsWith('/projects/')||p==='/admin/project-orders'||p.startsWith('/admin/project-orders/'))return projectsApi(p,method,body,req,env);
  if(p.startsWith('/commercial/')||p==='/admin/commercial'||p.startsWith('/admin/commercial/'))return commercialApi(p,method,body,req,env);
- if(p==='/marketplace-reference-visibility'&&method==='GET'){const rows=await many(db,"SELECT meta FROM records WHERE kind='marketplace' AND status='published' AND demo=0 AND meta LIKE ?",'%reference_id%');const replaced=Array.from(new Set(rows.map(r=>{try{return JSON.parse(r.meta).reference_id}catch{return null}}).filter(validReferenceId)));return json({replaced});}
+ if(p==='/supplier-directory'&&method==='GET'){const user=await current(db,req,env);await requireMember(db,user,env);return json({brands:buildSupplierDirectory(sourcedProducts,await replacedReferenceIds(db)),scope:'Catalogue references only; no supplier approval or legal entity verification implied.'});}
+ if(p==='/marketplace-reference-visibility'&&method==='GET'){return json({replaced:await replacedReferenceIds(db)});}
  
  if(p==='/session'&&method==='GET'){try{return json({user:pub(await current(db,req,env)),demo:demoMode(env),authMode:demoMode(env)?'password':'chatgpt'})}catch(e){if(e.status===401)return json({user:null,demo:demoMode(env),authMode:demoMode(env)?'password':'chatgpt'});throw e}}
  if(p==='/register'&&method==='POST'){if(!demoMode(env))fail(403,'Use Sign in with ChatGPT to create an account.');let e=email(body.email),name=str(body,'name',2,100),password=str(body,'password',8,128),role=body.role||'buyer';if(!['supplier','buyer'].includes(role))fail(422,'Invalid role.');if(await one(db,'SELECT id FROM users WHERE email=?',e))fail(409,'An account with that email already exists.');let u={id:uid(),name,email:e,role};await run(db,'INSERT INTO users VALUES (?,?,?,?,?,?)',u.id,name,e,await passwordHash(password),role,now());await audit(db,u.id,'register',u.id);return loginSession(db,u,201);}
@@ -964,6 +967,18 @@ function htmlResponse(html,indexed,status=200,method='GET'){
  return new Response(method==='HEAD'?null:html,{status,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':indexed?'public, max-age=60':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':indexed?'index, follow':'noindex, follow','Referrer-Policy':'strict-origin-when-cross-origin'}});
 }
 function membershipPreview(kind,path,method){return htmlResponse(publicHTML({title:'Member access | Fluxera Energy',description:'Explore this service with a paid membership.',path,content:'<div class="article"><h1>'+escapeHTML(sectionTitles[kind]||'Member access')+'</h1><p>This service is available to Silver, Gold and Diamond members.</p><a class="primary" href="/membership/">View membership plans</a></div>',indexed:false}),false,403,method);}
+function referenceProductPage(p,indexed){
+ const e=escapeHTML,path=referenceProductPath(p.id),m=sourceProductMedia[p.id],quote='/marketplace/?'+new URLSearchParams({intent:'buy',reference:p.id,product:p.title})+'#marketplace-onboarding';
+ const price=p.priceMin===null||p.priceMax===null?'Price on request':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(p.priceMin)+(p.priceMin!==p.priceMax?' – '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(p.priceMax):'')+' / '+p.priceUnit;
+ const summary=p.summary+' Review technical specifications, source evidence and request a supplier quotation.';
+ const voltage=p.specs.find(s=>s.label==='Nominal voltage')?.value.match(/^(\d+(?:\.\d+)?) V$/),capacity=p.specs.find(s=>s.label==='Rated capacity')?.value.match(/^(\d+(?:\.\d+)?) Ah(?: \(typical\))?$/);
+ const nominal=p.group==='Battery cells'&&voltage&&capacity?Number(voltage[1])*Number(capacity[1])/1000:null;
+ const calculation=nominal&&p.priceMin!==null&&p.priceMin===p.priceMax&&p.priceUnit==='cell'?'<section class="product-calculation"><h2>Nominal cell energy and reference cost</h2><p>'+e(voltage[1])+' V × '+e(capacity[1])+' Ah / 1,000 = <strong>'+nominal.toFixed(4)+' kWh</strong>. Reference cell price ÷ nominal energy = <strong>'+e(new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(p.priceMin/nominal))+'/kWh</strong>.</p><p>Nominal DC cell-level arithmetic only. Not usable system energy, installed BESS cost or a supplier quotation. Excludes integration, losses and any costs not included in source price.</p></section>':'';
+ const picture=m&&/^\/catalogue-media\/[a-zA-Z0-9.-]+$/.test(m.asset)?'<figure class="product-detail-image"><img src="'+e(m.asset)+'" alt="'+e(p.title+' — '+m.label)+'"><figcaption>'+e(m.label)+' · <a href="'+e(m.sourcePage)+'" target="_blank" rel="noopener noreferrer">Image source</a></figcaption></figure>':'<div class="product-detail-image product-image-missing">Exact product photo pending</div>';
+ const content='<article class="article product-public"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/marketplace/">Marketplace</a> / '+e(p.brand)+'</nav><p class="eyebrow">'+e(p.group)+' · Source-linked product reference</p><h1>'+e(p.title)+'</h1><div class="product-public-grid">'+picture+'<div><p>'+e(p.summary)+'</p><p><strong class="product-public-price">'+e(price)+'</strong></p><p>'+e(p.priceBasis)+'. '+e(p.priceNote)+'</p><p>Source reviewed '+e(p.priceCheckedOn)+' · No confirmed stock, delivery, installation or EMI terms.</p><a class="primary" href="'+e(quote)+'">Request quotation</a> <a class="secondary" href="'+e('/marketplace/?q='+encodeURIComponent(p.brand)+'#reference-catalogue')+'">Compare marketplace products</a></div></div><h2>Technical specifications</h2><dl class="details">'+p.specs.map(s=>'<div><dt>'+e(s.label)+'</dt><dd>'+e(s.value)+'</dd></div>').join('')+'</dl>'+calculation+'<div class="sources"><h2>Product and price evidence</h2><p>Source: '+e(p.sourceName)+'</p><a href="'+e(p.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Original product reference</a>'+(p.priceUrl&&p.priceUrl!==p.sourceUrl?'<a href="'+e(p.priceUrl)+'" target="_blank" rel="noopener noreferrer">Price reference</a>':'')+'<p>Specifications and third-party asking prices are not independently verified. Confirm model, batch, warranty, applicable standards, stock, taxes and commercial terms with a supplier.</p></div></article>';
+ return publicHTML({title:p.title+' | Fluxera Energy',description:summary.slice(0,180),path,content,indexed,section:'marketplace'});
+}
+async function replacedReferenceIds(db){const rows=await many(db,"SELECT meta FROM records WHERE kind='marketplace' AND status='published' AND demo=0 AND meta LIKE ?",'%reference_id%');return Array.from(new Set(rows.map(r=>{try{return JSON.parse(r.meta).reference_id}catch{return null}}).filter(validReferenceId)));}
 export async function publicPageHandler(req,env){
  const u=new URL(req.url),p=u.pathname,method=req.method,production=u.hostname==='fluxeraenergy.com'&&!demoMode(env);
  if(!['GET','HEAD'].includes(method))return null;
@@ -971,10 +986,12 @@ export async function publicPageHandler(req,env){
  if(p==='/robots.txt')return new Response(method==='HEAD'?null:production?'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\nSitemap: '+SITE_ORIGIN+'/news-sitemap.xml\n':'User-agent: *\nDisallow: /\n',{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=300'}});
  if(['/index.html','/opportunities.html'].includes(p)){return Response.redirect(new URL(p==='/index.html'?'/':'/tenders/',u.origin),301);}
  const match=p.match(/^\/(tenders|news|research|marketplace|recycling|companies)\/entry\/([^/]+)\/?$/);
+ const productMatch=p.match(/^\/marketplace\/product\/(FE-SKU-[0-9]{3})\/?$/);
  const browse=p.match(/^\/browse(?:\/(tenders|news|research|marketplace|recycling|companies))?\/?$/);
- if(!['/sitemap.xml','/news-sitemap.xml','/feed.xml'].includes(p)&&!match&&!browse)return null;
+ if(!['/sitemap.xml','/news-sitemap.xml','/feed.xml'].includes(p)&&!match&&!browse&&!productMatch)return null;
  try{
   await seed(db,env);
+  if(productMatch){const product=sourcedProducts.find(x=>x.active&&x.id===productMatch[1]);const replaced=await replacedReferenceIds(db);if(!product||replaced.includes(product.id))return htmlResponse(publicHTML({title:'Product reference unavailable | Fluxera Energy',description:'Browse current products.',path:'/marketplace/',content:'<article class="article"><h1>Product reference unavailable</h1><p>This reference may have been replaced by a supplier listing.</p><a class="primary" href="/marketplace/">Browse current products</a></article>',indexed:false}),false,404,method);if(!p.endsWith('/'))return Response.redirect(new URL(referenceProductPath(product.id),u.origin),301);return htmlResponse(referenceProductPage(product,production),production,200,method);}
   if(p==='/news-sitemap.xml'){
    const now=Date.now(),cutoff=new Date(now-newsWindowMs).toISOString();
    const rows=production?await many(db,"SELECT id,title,created_at FROM records WHERE kind='news' AND status='published' AND demo=0 AND verified=1 AND created_at>=? AND created_at<=? ORDER BY created_at DESC,id LIMIT 1000",cutoff,new Date(now).toISOString()):[];
@@ -990,6 +1007,7 @@ export async function publicPageHandler(req,env){
    const rows=production?await many(db,"SELECT id,kind,updated_at FROM records WHERE status='published' AND demo=0 AND verified=1 ORDER BY kind,id LIMIT 40000"):[];
    const valid=rows.filter(r=>(!membershipEnabled(env)||!restrictedKinds.has(r.kind))&&KINDS.includes(r.kind)&&/^[A-Za-z0-9_-]{1,100}$/.test(r.id));
    const urls=production?indexableSections.filter(path=>!membershipEnabled(env)||!/^\/browse\/(recycling|companies)\//.test(path)).map(path=>'<url><loc>'+SITE_ORIGIN+e(path)+'</loc></url>').concat(valid.map(r=>'<url><loc>'+SITE_ORIGIN+e(publicRecordPath(r.kind,r.id))+'</loc>'+(/^\d{4}-\d{2}-\d{2}/.test(r.updated_at)?'<lastmod>'+e(r.updated_at.slice(0,10))+'</lastmod>':'')+'</url>')):[];
+   if(production){const replaced=await replacedReferenceIds(db);urls.push(...sourcedProducts.filter(x=>x.active&&!replaced.includes(x.id)).map(x=>'<url><loc>'+SITE_ORIGIN+e(referenceProductPath(x.id))+'</loc></url>'));}
    return new Response(method==='HEAD'?null:'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff',...(production?{}:{'X-Robots-Tag':'noindex, nofollow'})}});
   }
   if(match){

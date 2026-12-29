@@ -12,7 +12,7 @@ async function request(p,method='GET',body,identity){const headers={'Content-Typ
 async function call(...args){const r=await request(...args);return [r.status,await r.json()]}
 async function expect(code,...args){const r=await call(...args);assert.equal(r[0],code,JSON.stringify(r));return r[1]}
 const intake=(intent,id=crypto.randomUUID())=>({id,intent,name:'Fixture Buyer',company:'QA only',city:'Tumakuru',product:'Lithium UPS',details:'Fixture only',email:'fixture@example.test',phone:'',consent:true});
-await expect(200,'/health');await expect(201,'/marketplace-intakes','POST',intake('buy'));await expect(401,'/marketplace-intakes','POST',intake('sell'));await expect(403,'/marketplace-intakes','POST',intake('sell'),buyer);
+await expect(200,'/health');await expect(401,'/supplier-directory');await expect(403,'/supplier-directory','GET',undefined,buyer);const directory=await expect(200,'/supplier-directory','GET',undefined,owner);assert.equal(directory.brands.length,28);assert.equal(directory.brands.flatMap(x=>x.products).length,60);assert(directory.brands.every(x=>x.relationship==='reference-only'));await expect(201,'/marketplace-intakes','POST',intake('buy'));await expect(401,'/marketplace-intakes','POST',intake('sell'));await expect(403,'/marketplace-intakes','POST',intake('sell'),buyer);
 await expect(403,'/profile','POST',{role:'supplier'},seller);await expect(403,'/catalog/recycling');await expect(403,'/catalog/companies','GET',undefined,buyer);
 const base={title:'Private gated business',category:'Recycling',location:'India',organisation:'Fixture',summary:'Private record for membership quality check.',body:'Private body marker K9',meta:{},verified:true,status:'published'};
 const rec=await expect(201,'/admin/records','POST',{...base,kind:'recycling'},owner);
@@ -42,7 +42,7 @@ async function webhook(signature){return apiHandler(new Request('https://fluxera
 assert.equal((await webhook('00'.repeat(32))).status,401);env.FLUXERA_MEMBERSHIP_PAYMENTS='0';assert.equal((await webhook(sig)).status,503);env.FLUXERA_MEMBERSHIP_PAYMENTS='1';assert.equal((await webhook(sig)).status,200);assert.equal((await (await webhook(sig)).json()).duplicate,true);
 // Explicit paid entitlement: exact account and message only.
 const m=await expect(200,'/membership','GET',undefined,seller);assert.equal(m.plan.id,'silver');assert.equal(m.plan.listings,5);assert.equal(m.plan.credits,1);
-await expect(200,'/catalog/recycling','GET',undefined,seller);await expect(200,'/catalog/companies','GET',undefined,seller);await expect(403,'/catalog/companies','GET',undefined,buyer);
+await expect(200,'/catalog/recycling','GET',undefined,seller);await expect(200,'/supplier-directory','GET',undefined,seller);await expect(200,'/catalog/companies','GET',undefined,seller);await expect(403,'/catalog/companies','GET',undefined,buyer);
 await expect(200,'/profile','POST',{role:'supplier'},seller);
 const first=intake('sell');await expect(201,'/marketplace-intakes','POST',first,seller);await expect(201,'/marketplace-intakes','POST',first,seller);
 for(let i=0;i<3;i++)await expect(201,'/marketplace-intakes','POST',intake('sell'),seller);
