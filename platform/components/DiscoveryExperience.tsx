@@ -35,6 +35,7 @@ const homeLinks=[
  {icon:Recycle,title:'Battery recycling',description:'Discover recycling services through the member directory or request help sourcing a service.',href:'/recycling/'}
 ];
 const intelligenceLinks=[
+ {icon:ChartNoAxesCombined,title:'Battery & BESS Opportunity Tracker',description:'Upcoming closing dates, equipment references and engineering intelligence in one free resource.',href:'/opportunity-tracker/'},
  {icon:FileSearch,title:'Tenders & projects',description:'Source-linked energy procurement notices, published deadlines and eligibility.',href:'/tenders/'},
  {icon:BookOpen,title:'Research & insights',description:'Engineering, economics, procurement and technology analysis.',href:'/research/'},
  {icon:FileText,title:'Energy news',description:'Original, source-linked coverage of industry developments.',href:'/news/'},
@@ -43,7 +44,7 @@ const intelligenceLinks=[
  {icon:BookOpen,title:'Free resources',description:'Practical buyer checklists, calculators and public research.',href:'/resources/'}
 ];
 
-function Tile({item}:{item:typeof pillars[number]}){return <Link href={item.href} className="discovery-tile"><item.icon aria-hidden="true" size={25}/><h3>{item.title}</h3><p>{item.description}</p><span className="discovery-link">Explore <ArrowRight size={16} aria-hidden="true"/></span></Link>}
+function Tile({item}:{item:typeof pillars[number]}){if(item.href==='/opportunity-tracker/')return <a href={item.href} className="discovery-tile"><item.icon aria-hidden="true" size={25}/><h3>{item.title}</h3><p>{item.description}</p><span className="discovery-link">Explore</span></a>;return <Link href={item.href} className="discovery-tile"><item.icon aria-hidden="true" size={25}/><h3>{item.title}</h3><p>{item.description}</p><span className="discovery-link">Explore <ArrowRight size={16} aria-hidden="true"/></span></Link>}
 function SectionTitle({title,href,label}:{title:string;href?:string;label?:string}){return <div className="discovery-heading"><h2>{title}</h2>{href&&<Link href={href} className="discovery-link">{label}<ArrowRight size={16}/></Link>}</div>}
 function RecordFeature({label,item,href,fallback,description}:{label:string;item?:RecordItem;href:string;fallback:string;description?:string}){
  return <article className="discovery-feature"><span className="feature-label">{label}</span><h3><Link href={item?'/'+item.kind+'/entry/'+encodeURIComponent(item.id)+'/':href}>{item?.title||fallback}</Link></h3><p>{item?item.organisation:description}</p>{item?.kind==='tenders'&&item.meta.deadline&&<small>Published deadline: {item.meta.deadline} · Confirm with issuer</small>}{item&&item.kind!=='tenders'&&<small>{item.verified?'Reviewed record':'Verification pending'}</small>}<Link className="discovery-link" href={href}>Explore more <ArrowRight size={16}/></Link></article>
@@ -57,7 +58,7 @@ function FeaturedOpportunities({records,loading,error,onRetry}:{records:RecordIt
  const tender=upcoming[0],project=projects.find(r=>r.id!==tender?.id),research=reviewed.find(r=>r.kind==='research');
  const listed=records.find(r=>r.kind==='marketplace'&&r.status==='published'&&!r.demo);
  const sourceProduct=useVisibleReferences().find(p=>p.id==='FE-SKU-017');
- return <section className="container discovery-section" aria-labelledby="opportunity-title"><div className="discovery-heading"><h2 id="opportunity-title">Featured opportunities</h2><Link className="discovery-link" href="/intelligence/">Explore intelligence <ArrowRight size={16}/></Link></div>
+ return <section className="container discovery-section" aria-labelledby="opportunity-title"><div className="discovery-heading"><h2 id="opportunity-title">Featured opportunities</h2><a className="discovery-link" href="/opportunity-tracker/">Free Opportunity Tracker <ArrowRight size={16}/></a></div>
  {loading?<p className="discovery-note" role="status">Loading current publications…</p>:error?<p className="discovery-note" role="status">Live publications could not be loaded. <button type="button" className="text-link" onClick={onRetry}>Retry</button></p>:null}
  <div className="discovery-feature-grid"><RecordFeature label="Latest tenders" item={tender} href="/tenders/" fallback="Energy tender opportunities" description="Review issuer notices and published deadlines."/>
  {!listed&&sourceProduct?<article className="discovery-feature"><span className="feature-label">Battery products</span><h3><Link href={productLink(sourceProduct.title)}>{sourceProduct.title}</Link></h3><p>{sourceProduct.summary}</p><small>Source-linked model · not confirmed stock</small><Link className="discovery-link" href="/marketplace/#reference-catalogue">Explore more <ArrowRight size={16}/></Link></article>:<RecordFeature label="Battery products" item={listed} href="/marketplace/#reference-catalogue" fallback="Battery & storage catalogue" description="Browse source-linked models and request availability and quotes."/>}

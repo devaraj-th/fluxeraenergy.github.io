@@ -1,0 +1,9 @@
+# Public opportunity tracker
+The tracker is a public acquisition landing page, not an independent exchange or inventory system. It uses existing verified/public editorial records and active source-linked marketplace references. It has no new customer data collection or change to membership access. Existing buyer quotation forms are the conversion path.
+ 
+- `/opportunity-tracker/` serves source-linked upcoming tender dates, recent review status and official notices, selected price references, recent research/news and existing engineering tools. All calendar calculations use IST dates; no claim of live issuer acceptance is made, especially on the closing day. Review older than seven calendar days is flagged, not represented as fresh verification.
+- `/opportunity-tracker/tenders.csv` is a free spreadsheet-compatible export of up to 500 published upcoming verified-source records, with explicit issuer verification caveats, formula-injection hardening and no private records. The page displays up to 24 notices; the export includes the complete bounded result. No new tender facts are inferred, and the page is not a substitute for issuer notices.
+- Source prices preserve their review date and price basis. A model removed or superseded in the marketplace disappears from references. Catalogue brands are not verified sellers.
+- The existing sitemap includes the canonical tracker route; previews are noindex. The existing tagged-request counter accepts the tracker and aggregates individual product-page requests without storing model IDs. Tagged requests are not unique users.
+- Share via channel-specific links; follow the existing morning review pipeline and do not assume every daily review succeeds.
+- To promote on LinkedIn, share https://fluxeraenergy.com/opportunity-tracker/?utm_source=linkedin&utm_medium=organic_share&utm_campaign=fluxera_resources . No outreach or posting is undertaken by the hosting release.

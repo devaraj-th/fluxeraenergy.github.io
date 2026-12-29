@@ -46,3 +46,17 @@ const media=JSON.parse(fs.readFileSync('data/product-media.json','utf8'));
 const localPhotos=[...new Set(Object.values(media).filter(x=>x.asset.startsWith('/catalogue-media/')).map(x=>x.asset))];
 for(const p of localPhotos){const r=await request(p);assert.equal(r.status,200,p);assert.match(r.headers.get('content-type'),/^image\//,p);assert.deepEqual(Buffer.from(await r.arrayBuffer()),fs.readFileSync('public'+p),p);}
 console.log('Marketplace media: '+localPhotos.length+' distinct local model/family assets served and byte-verified.');
+
+// Execute the actual bundled Worker against an isolated database, not live customers.
+const {DatabaseSync}=await import('node:sqlite');
+const trackerDB=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())trackerDB.exec(fs.readFileSync('drizzle/'+f,'utf8'));
+function fixtureStmt(q,args=[]){return {bind:(...a)=>fixtureStmt(q,a),first:async()=>trackerDB.prepare(q).get(...args)||null,all:async()=>({results:trackerDB.prepare(q).all(...args)}),run:async()=>trackerDB.prepare(q).run(...args)};}
+const trackerEnv={...env,DB:{prepare:fixtureStmt,batch:async ss=>{for(const s of ss)await s.run()}}};
+const trackerReq=(p,method='GET')=>worker.fetch(new Request('https://fluxeraenergy.com'+p,{method}),trackerEnv,{waitUntil:()=>{}});
+const tracker=await trackerReq('/opportunity-tracker/');
+assert.equal(tracker.status,200);assert.equal(tracker.headers.get('x-robots-tag'),'index, follow');
+const trackerHTML=await tracker.text();assert(trackerHTML.includes('India Battery &amp; BESS Opportunity Tracker'));assert(trackerHTML.includes('/marketplace/product/FE-SKU-'));assert(trackerHTML.includes('Download tender watch CSV'));
+const archiveCSV=await trackerReq('/opportunity-tracker/tenders.csv');assert.equal(archiveCSV.status,200);assert(archiveCSV.headers.get('content-type').includes('text/csv'));
+assert((await (await trackerReq('/sitemap.xml')).text()).includes('https://fluxeraenergy.com/opportunity-tracker/'));
+assert(home.includes('href="/opportunity-tracker/"'));
+console.log('Bundled opportunity tracker: canonical public page, CSV, catalogue, homepage link and sitemap verified.');
