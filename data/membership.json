@@ -1,0 +1,5 @@
+[
+ {"id":"gold","name":"Gold","rank":2,"annual":29999,"listings":25,"credits":3,"audience":"Traders, dealers and distributors"},
+ {"id":"platinum","name":"Platinum","rank":3,"annual":59999,"listings":50,"credits":6,"audience":"Growing distributors, EPCs and integrators"},
+ {"id":"diamond","name":"Diamond","rank":4,"annual":79999,"listings":100,"credits":10,"audience":"Manufacturers and OEMs"}
+]

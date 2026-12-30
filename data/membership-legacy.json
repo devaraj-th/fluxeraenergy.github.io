@@ -1,0 +1,5 @@
+[
+ {"id":"silver","name":"Silver","rank":1,"monthly":999,"annual":9990,"listings":5,"credits":1},
+ {"id":"gold","name":"Gold","rank":2,"monthly":2999,"annual":29990,"listings":25,"credits":3},
+ {"id":"diamond","name":"Diamond","rank":3,"monthly":7999,"annual":79990,"listings":100,"credits":10}
+]
