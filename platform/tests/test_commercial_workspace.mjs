@@ -27,6 +27,7 @@ const create={id:crypto.randomUUID(),record_id:rid,subject:'Test request for UPS
 await expect('/commercial/rfqs','POST',{...create,share_consent:false},buyer,422);
 const f=await expect('/commercial/rfqs','POST',create,buyer,201);assert.equal(f.assigned,false);
 assert.equal((await expect('/commercial/rfqs','POST',create,buyer,201)).id,f.id);
+await expect('/commercial/rfqs','POST',{...create,requirements:'Changed payload with the same request key'},buyer,409);
 assert.equal((await expect('/commercial/workspace','GET',null,seller,200)).selling.length,0);
 await expect('/admin/commercial','GET',null,buyer,403);
 await expect('/admin/commercial/claims/'+c.id,'PATCH',{decision:'approved',note:'Independent QA test evidence.',verified:true},seller,403);
@@ -37,6 +38,7 @@ assert.equal((await expect('/commercial/workspace','GET',null,seller,200)).listi
 assert.equal((await expect('/commercial/workspace','GET',null,seller,200)).selling.length,0); // approval alone does not expose historical RFQs
 await expect('/admin/commercial/rfqs/'+f.id+'/assign','POST',{confirm:true},owner,200);
 assert.equal((await expect('/commercial/workspace','GET',null,seller,200)).selling[0].id,f.id);
+assert.equal((await expect('/commercial/workspace','GET',null,buyer,200)).buying[0].manager_current,1);
 assert.equal((await expect('/commercial/workspace','GET',null,other,200)).selling.length,0);
 const quote={total_inr:120000,taxes:'included',delivery_days:15,valid_until:'2099-12-31',warranty:'QA illustrative warranty',terms:'Fictional quotation for local tests only.',confirm:true};
 const qpath='/commercial/rfqs/'+f.id+'/quote';
@@ -63,9 +65,11 @@ const next=await expect('/commercial/rfqs','POST',{...create,id:crypto.randomUUI
 await expect('/admin/commercial/claims/'+c.id,'PATCH',{decision:'revoked',note:'QA revoke ownership access',verified:false},owner,200);
 assert.equal((await expect('/commercial/workspace','GET',null,seller,200)).selling.length,0);
 await expect('/commercial/rfqs/'+next.id+'/quote','POST',quote,seller,404);
+assert.equal((await expect('/commercial/workspace','GET',null,buyer,200)).buying.find(r=>r.id===next.id).manager_current,0);
 await expect('/admin/commercial/claims/'+attacker.id,'PATCH',{decision:'approved',note:'Independently validated second QA claimant',verified:true},owner,200);
 assert.equal((await expect('/commercial/workspace','GET',null,other,200)).selling.length,0);
 await expect('/commercial/rfqs/'+next.id+'/quote','POST',quote,other,404);
+assert.equal((await expect('/commercial/workspace','GET',null,buyer,200)).buying.find(r=>r.id===next.id).manager_current,0);
 await expect('/commercial/rfqs/'+next.id+'/response','PATCH',{status:'cancelled',confirm:true},buyer,200);
 assert.equal(sql.prepare('SELECT COUNT(*) n FROM commercial_quotes').get().n,1);
 assert.equal(sql.prepare('SELECT COUNT(*) n FROM listing_managers').get().n,1);
@@ -85,3 +89,12 @@ await expect('/admin/commercial/services/'+serviceId,'PATCH',{status:'fulfilled'
 assert.equal((await expect('/commercial/workspace','GET',null,buyer,200)).services[0].status,'fulfilled');
 assert.equal(sql.prepare('SELECT COUNT(*) n FROM commercial_service_requests').get().n,1);
 console.log('Professional services passed: private request, idempotency, owner-only offer/fulfilment and customer-only response.');
+
+// Isolated paid-gate regression: a previously valid supplier role alone is insufficient.
+env.FLUXERA_MEMBERSHIPS='1';
+const limited=await expect('/commercial/rfqs','POST',{...create,id:crypto.randomUUID()},buyer,201);
+assert.equal(limited.assigned,false);
+await expect('/admin/commercial/rfqs/'+limited.id+'/assign','POST',{confirm:true},owner,422);
+assert.equal((await expect('/commercial/workspace','GET',null,other,200)).selling.length,0);
+await expect('/commercial/claims','POST',claim,other,403);
+console.log('Expired/free supplier cannot receive new RFQ assignments under enforced memberships.');

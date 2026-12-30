@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {procurementCost,organicSummary} from '../data/procurement-cost.mjs';
+const input={quantity:1000,unitPrice:7000,freight:200000,insurance:30000,chargeRate:10,local:100000,other:0};
+assert.deepEqual(procurementCost(input),{goods:7000000,base:7230000,charge:723000,total:8053000,unitCost:8053});
+assert.equal(procurementCost({...input,unitPrice:6800,freight:320000,insurance:40000,local:140000}).total,8016000);
+assert.equal(procurementCost({...input,unitPrice:6800,freight:370000,insurance:40000,local:140000}).total,8071000);
+assert.equal(procurementCost({...input,chargeRate:0}).total,7330000);
+for(const patch of [{quantity:0},{quantity:NaN},{chargeRate:101},{chargeRate:-1},{freight:-1},{other:Infinity},{unitPrice:-1}])assert.equal(procurementCost({...input,...patch}),null);
+const summary=organicSummary([{day:'2026-12-30',source:'copy',requests:5},{day:'2026-12-29',source:'linkedin',requests:2},{day:'2026-12-28',source:'copy',requests:1},{day:'2026-12-20',source:'copy',requests:100}], '2026-12-30');
+assert.equal(summary.total,8);assert.equal(summary.series.length,7);assert.equal(summary.series.at(-1).requests,5);assert.equal(summary.series[0].requests,0);assert.deepEqual(summary.channels,[{source:'copy',requests:6},{source:'linkedin',requests:2}]);
+console.log('Procurement cost arithmetic, assumptions, invalid inputs and seven-day aggregate analytics verified.');

@@ -182,7 +182,7 @@ const businessKinds=['marketplace','recycling','companies'];
 async function availableBusiness(db,id,env){return one(db,"SELECT id,title,organisation,owner_id,kind,status FROM records WHERE id=? AND kind IN ('marketplace','recycling','companies') AND status='published' AND (demo=0 OR ?=1)",id,+demoMode(env));}
 async function managerFor(db,rid){return one(db,"SELECT u.id FROM users u JOIN records r ON r.id=? LEFT JOIN listing_managers lm ON lm.record_id=r.id WHERE u.role IN ('supplier','company_admin') AND (u.id=lm.user_id OR (lm.user_id IS NULL AND u.id=r.owner_id))",rid);}
 async function manages(db,u,rid){return supplierRoles.includes(u.role)&&(await managerFor(db,rid))?.id===u.id;}
-const rfqSelect="SELECT f.id,f.record_id,f.buyer_id,f.supplier_id,f.subject,f.requirements,f.status,f.created_at,f.updated_at,r.title,r.organisation,r.status AS listing_status,q.total_inr,q.taxes,q.delivery_days,q.valid_until,q.warranty,q.terms,q.created_at AS quoted_at FROM commercial_rfqs f JOIN records r ON r.id=f.record_id LEFT JOIN commercial_quotes q ON q.rfq_id=f.id";
+const rfqSelect="SELECT f.id,f.record_id,f.buyer_id,f.supplier_id,f.subject,f.requirements,f.status,f.created_at,f.updated_at,r.title,r.organisation,r.status AS listing_status,q.total_inr,q.taxes,q.delivery_days,q.valid_until,q.warranty,q.terms,q.created_at AS quoted_at, CASE WHEN f.supplier_id IS NOT NULL AND EXISTS(SELECT 1 FROM users mu LEFT JOIN listing_managers ml ON ml.record_id=r.id WHERE mu.id=f.supplier_id AND mu.role IN ('supplier','company_admin') AND (ml.user_id=mu.id OR (ml.user_id IS NULL AND r.owner_id=mu.id))) THEN 1 ELSE 0 END AS manager_current FROM commercial_rfqs f JOIN records r ON r.id=f.record_id LEFT JOIN commercial_quotes q ON q.rfq_id=f.id";
 const claimSelect="SELECT c.*,r.title,r.organisation,u.name AS account_name,u.email AS account_email FROM listing_claims c JOIN records r ON r.id=c.record_id JOIN users u ON u.id=c.user_id";
 const updateSelect="SELECT x.*,r.title,r.organisation,r.summary AS current_summary,r.body AS current_body FROM listing_update_requests x JOIN records r ON r.id=x.record_id";
 function dateValid(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;}
@@ -252,11 +252,11 @@ async function commercialApi(p,method,body,req,env){
   const u=await current(db,req,env),rid=str(body,'record_id',1,100),subject=str(body,'subject',3,150),requirements=str(body,'requirements',10,3000);
   if(body.share_consent!==true)fail(422,'Confirm consent to share the technical requirement with the assigned supplier.');
   await requireRecordAccess(db,req,env,rid);const r=await availableBusiness(db,rid,env);if(!r)fail(404,'Published business listing not found.');
-  const supplier=await managerFor(db,rid);if(supplier?.id===u.id)fail(422,'You cannot request a quotation from your own listing.');
+  const manager=await managerFor(db,rid);const supplier=manager&&(!membershipEnabled(env)||await activeMembership(db,await one(db,'SELECT * FROM users WHERE id=?',manager.id),env))?manager:null;if(manager?.id===u.id)fail(422,'You cannot request a quotation from your own listing.');
   const key=str(body,'id',36,36);if(!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key))fail(422,'Invalid request reference.');
   const id='rfq-'+(await digest(u.id+':'+key)).slice(0,36),ts=now();
   await db.batch([db.prepare("INSERT INTO commercial_rfqs VALUES (?,?,?,?,?,?,'open',?,?) ON CONFLICT(id) DO NOTHING").bind(id,rid,u.id,supplier?.id||null,subject,requirements,ts,ts),db.prepare("INSERT INTO audit VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind('audit-'+id,u.id,'commercial-rfq:created',id,ts)]);
-  const saved=await one(db,'SELECT id,record_id,supplier_id FROM commercial_rfqs WHERE id=? AND buyer_id=?',id,u.id);if(!saved||saved.record_id!==rid)fail(409,'This request reference is already in use.');
+  const saved=await one(db,'SELECT id,record_id,supplier_id,subject,requirements FROM commercial_rfqs WHERE id=? AND buyer_id=?',id,u.id);if(!saved||saved.record_id!==rid||saved.subject!==subject||saved.requirements!==requirements)fail(409,'This request reference is already in use.');
   return json({id:saved.id,assigned:!!saved.supplier_id},201);
  }
  const quotePath=p.match(/^\/commercial\/rfqs\/([^/]+)\/quote$/);
@@ -266,11 +266,11 @@ async function commercialApi(p,method,body,req,env){
   if(!r||!await manages(db,u,r.record_id))fail(404,'Assigned request not found.');
   if(r.status!=='open'||!await availableBusiness(db,r.record_id,env))fail(409,'This request or listing is no longer open.');
   const total=body.total_inr,delivery=body.delivery_days,taxes=str(body,'taxes',1,20),valid=str(body,'valid_until',10,10),warranty=str(body,'warranty',0,300),terms=str(body,'terms',10,2000);
-  if(!Number.isSafeInteger(total)||total<1||total>10000000000||!Number.isSafeInteger(delivery)||delivery<0||delivery>3650||!['included','excluded','not_applicable'].includes(taxes)||!dateValid(valid)||valid<now().slice(0,10)||body.confirm!==true)fail(422,'Enter a valid INR amount, delivery days, validity date, tax treatment and confirm indicative quotation.');
+  if(!Number.isSafeInteger(total)||total<1||total>10000000000||!Number.isSafeInteger(delivery)||delivery<0||delivery>3650||!['included','excluded','not_applicable'].includes(taxes)||!dateValid(valid)||valid<istDay()||body.confirm!==true)fail(422,'Enter a valid INR amount, delivery days, validity date, tax treatment and confirm indicative quotation.');
   const existing=await one(db,'SELECT rfq_id FROM commercial_quotes WHERE rfq_id=?',id);if(existing)fail(409,'A quotation is already submitted for this request.');
   const ts=now();
-  await db.batch([db.prepare("INSERT INTO commercial_quotes SELECT id,?,?,?,?,?,?,?,? FROM commercial_rfqs WHERE id=? AND supplier_id=? AND status='open' ON CONFLICT(rfq_id) DO NOTHING").bind(u.id,total,taxes,delivery,valid,warranty,terms,ts,id,u.id),db.prepare("INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM commercial_quotes WHERE rfq_id=?) ON CONFLICT(id) DO NOTHING").bind('audit-quote-'+id,u.id,'commercial-rfq:quoted',id,ts,id)]);
-  if(!await one(db,'SELECT rfq_id FROM commercial_quotes WHERE rfq_id=?',id))fail(409,'The request changed; refresh and try again.');
+  await db.batch([db.prepare("INSERT INTO commercial_quotes SELECT id,?,?,?,?,?,?,?,? FROM commercial_rfqs f WHERE f.id=? AND f.supplier_id=? AND f.status='open' AND EXISTS(SELECT 1 FROM records rr JOIN users su ON su.id=f.supplier_id LEFT JOIN listing_managers lm ON lm.record_id=rr.id WHERE rr.id=f.record_id AND rr.status='published' AND su.role IN ('supplier','company_admin') AND (lm.user_id=su.id OR (lm.user_id IS NULL AND rr.owner_id=su.id))) ON CONFLICT(rfq_id) DO NOTHING").bind(u.id,total,taxes,delivery,valid,warranty,terms,ts,id,u.id),db.prepare("INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM commercial_quotes WHERE rfq_id=?) ON CONFLICT(id) DO NOTHING").bind('audit-quote-'+id,u.id,'commercial-rfq:quoted',id,ts,id)]);
+  if(!await one(db,'SELECT rfq_id FROM commercial_quotes WHERE rfq_id=? AND supplier_id=?',id,u.id))fail(409,'The request changed; refresh and try again.');
   return json({ok:true},201);
  }
  const responsePath=p.match(/^\/commercial\/rfqs\/([^/]+)\/response$/);
@@ -279,7 +279,7 @@ async function commercialApi(p,method,body,req,env){
   if(!r)fail(404,'Your request was not found.');
   if(!['interested','declined','cancelled'].includes(status)||body.confirm!==true)fail(422,'Confirm your response.');
   if(r.status===status)return json({ok:true});
-  if(r.status!=='open'||(status==='cancelled'&&r.valid_until)||(status==='interested'&&(!r.valid_until||r.valid_until<now().slice(0,10)))||(status==='declined'&&!r.valid_until))fail(409,'This response is not available for the current quotation.');
+  if(r.status!=='open'||(status==='cancelled'&&r.valid_until)||(status==='interested'&&(!r.valid_until||r.valid_until<istDay()))||(status==='declined'&&!r.valid_until))fail(409,'This response is not available for the current quotation.');
   const ts=now(),cond=status==='cancelled'?'NOT EXISTS(SELECT 1 FROM commercial_quotes WHERE rfq_id=?)':'EXISTS(SELECT 1 FROM commercial_quotes WHERE rfq_id=?)';
   await db.batch([db.prepare("UPDATE commercial_rfqs SET status=?,updated_at=? WHERE id=? AND buyer_id=? AND status='open' AND "+cond).bind(status,ts,id,u.id,id),db.prepare("INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM commercial_rfqs WHERE id=? AND status=?) ON CONFLICT(id) DO NOTHING").bind('audit-response-'+id,u.id,'commercial-rfq:'+status,id,ts,id,status)]);
   if((await one(db,'SELECT status FROM commercial_rfqs WHERE id=?',id))?.status!==status)fail(409,'The request changed; refresh and try again.');
@@ -307,6 +307,7 @@ async function commercialApi(p,method,body,req,env){
   if(!c)fail(404,'Claim not found.');
   if(!['approved','rejected','revoked'].includes(decision)||!['pending','approved'].includes(c.status)||((c.status==='approved')!==(decision==='revoked')))fail(409,'This claim cannot be changed to that status.');
   if(decision==='approved'&&(body.verified!==true||!await availableBusiness(db,c.record_id,env)||!await one(db,"SELECT id FROM users WHERE id=? AND role IN ('supplier','company_admin')",c.user_id)))fail(422,'Confirm independent business authority and active supplier account.');
+  if(decision==='approved'&&membershipEnabled(env)){const claimant=await one(db,'SELECT * FROM users WHERE id=?',c.user_id);await requireMember(db,claimant,env);}
   const ts=now(),statements=[];
   if(decision==='approved'){
    if(await managerFor(db,c.record_id))fail(409,'This listing is already managed.');
@@ -325,8 +326,8 @@ async function commercialApi(p,method,body,req,env){
   const u=await current(db,req,env,['admin']),id=assignPath[1],f=await one(db,'SELECT * FROM commercial_rfqs WHERE id=?',id);
   if(!f)fail(404,'Request not found.');
   if(f.supplier_id||f.status!=='open'||body.confirm!==true)fail(409,'Only unassigned open requests can be routed with confirmation.');
-  const supplier=await managerFor(db,f.record_id);if(!supplier||supplier.id===f.buyer_id||!await availableBusiness(db,f.record_id,env))fail(422,'There is no active eligible listing manager.');
-  const ts=now();await db.batch([db.prepare("UPDATE commercial_rfqs SET supplier_id=?,updated_at=? WHERE id=? AND supplier_id IS NULL AND status='open'").bind(supplier.id,ts,id),db.prepare('INSERT INTO audit VALUES (?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind('audit-assign-'+id,u.id,'commercial-rfq:assigned',id,ts)]);return json({ok:true});
+  const supplier=await managerFor(db,f.record_id);if(!supplier||supplier.id===f.buyer_id||!await availableBusiness(db,f.record_id,env)||(membershipEnabled(env)&&!await activeMembership(db,await one(db,'SELECT * FROM users WHERE id=?',supplier.id),env)))fail(422,'There is no active eligible listing manager.');
+  const ts=now();await db.batch([db.prepare("UPDATE commercial_rfqs SET supplier_id=?,updated_at=? WHERE id=? AND supplier_id IS NULL AND status='open' AND EXISTS(SELECT 1 FROM records rr JOIN users su ON su.id=? LEFT JOIN listing_managers lm ON lm.record_id=rr.id WHERE rr.id=commercial_rfqs.record_id AND rr.status='published' AND su.role IN ('supplier','company_admin') AND (lm.user_id=su.id OR (lm.user_id IS NULL AND rr.owner_id=su.id)))").bind(supplier.id,ts,id,supplier.id),db.prepare('INSERT INTO audit SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM commercial_rfqs WHERE id=? AND supplier_id=?) ON CONFLICT(id) DO NOTHING').bind('audit-assign-'+id,u.id,'commercial-rfq:assigned',id,ts,id,supplier.id)]);if((await one(db,'SELECT supplier_id FROM commercial_rfqs WHERE id=?',id))?.supplier_id!==supplier.id)fail(409,'The assignment changed; refresh.');return json({ok:true});
  }
  const updatePath=p.match(/^\/admin\/commercial\/listing-updates\/([^/]+)$/);
  if(updatePath&&method==='PATCH'){
@@ -999,7 +1000,8 @@ function opportunityTrackerPage(snapshot,indexed){
  const date=v=>dateValid(v)?new Date(v+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}):'Not recorded';
  const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
  const priced=references.filter(p=>Number.isFinite(p.priceMin)&&Number.isFinite(p.priceMax));
- const ordered=[...priced].sort((a,b)=>b.priceCheckedOn.localeCompare(a.priceCheckedOn)||a.id.localeCompare(b.id));
+ const hasLocal=p=>/^\/catalogue-media\/[a-zA-Z0-9.-]+$/.test(sourceProductMedia[p.id]?.asset||'');
+ const ordered=[...priced].sort((a,b)=>Number(hasLocal(b))-Number(hasLocal(a))||b.priceCheckedOn.localeCompare(a.priceCheckedOn)||a.id.localeCompare(b.id));
  const selected=[],groups=new Set();for(const p of ordered){if(!groups.has(p.group)){selected.push(p);groups.add(p.group)}if(selected.length===6)break;}for(const p of ordered){if(selected.length===6)break;if(!selected.some(x=>x.id===p.id))selected.push(p)}
  const recentTenders=tenders.filter(t=>t.recent),closing=recentTenders.filter(t=>t.days<=7);
  const tenderRows=tenders.slice(0,24).map(t=>'<article class="opp-tender"><div class="opp-deadline"><span>'+e(t.days===0?'Closing date today':t.days===1?'Listed closing tomorrow':t.days+' days to listed date')+'</span><strong>'+e(date(t.deadline))+'</strong></div><div class="opp-tender-info"><p class="opp-label">'+e(t.organisation)+' · '+e(t.location)+'</p><h3><a href="'+e(publicRecordPath('tenders',t.id))+'">'+e(t.title)+'</a></h3><p>'+e(t.capacity||t.category)+' · '+e(t.reference)+'</p>'+(t.submission?'<p class="opp-secondary">'+e(t.submission)+'</p>':'')+'<p class="opp-review '+(t.recent?'':'opp-stale')+'">'+(t.recent?'Source reviewed '+e(date(t.reviewed)):'Source review overdue or missing — recheck issuer')+(t.latestAmendment?' · '+e(t.latestAmendment):'')+'</p><div class="opp-links"><a href="'+e(publicRecordPath('tenders',t.id))+'">Read opportunity</a><a href="'+e(t.source)+'" target="_blank" rel="noopener noreferrer">Official notice</a></div></div></article>').join('');
